@@ -11,7 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QLCP.Common\QLCP.Common.csproj" />
     <ProjectReference Include="..\QLCP.DTO\QLCP.DTO.csproj" />
   </ItemGroup>
 

@@ -9,8 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="QLCP.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\QLCP.BLL\QLCP.BLL.csproj" />
-    <ProjectReference Include="..\QLCP.Common\QLCP.Common.csproj" />
     <ProjectReference Include="..\QLCP.DTO\QLCP.DTO.csproj" />
   </ItemGroup>
 

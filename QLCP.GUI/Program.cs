@@ -5,7 +5,7 @@
         [STAThread]
         static void Main()
         {
-            ApplicationConfiguration.Initialize();
+            /*ApplicationConfiguration.Initialize();
             while (true)
             {
                 // Mở form đăng nhập
@@ -23,7 +23,7 @@
                 // Nếu đóng bằng nút X thì thoát chương trình
                 if (!main.DangXuat)
                     break;
-            }
+            }*/
         }
     }
 }

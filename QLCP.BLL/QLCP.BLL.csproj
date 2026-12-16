@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QLCP.Common\QLCP.Common.csproj" />
     <ProjectReference Include="..\QLCP.DAL\QLCP.DAL.csproj" />
     <ProjectReference Include="..\QLCP.DTO\QLCP.DTO.csproj" />
   </ItemGroup>

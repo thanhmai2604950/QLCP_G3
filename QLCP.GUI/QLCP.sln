@@ -11,7 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLCP.DAL", "..\QLCP.DAL\QLC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLCP.DTO", "..\QLCP.DTO\QLCP.DTO.csproj", "{6C9B9F10-4EAD-415A-BD5B-139AA382B3DD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLCP.Common", "..\QLCP.Common\QLCP.Common.csproj", "{8E592D94-E2DD-4490-881B-F8C1DAB11904}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		..\Database\QLCP.sql = ..\Database\QLCP.sql
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,10 +38,6 @@ Global
 		{6C9B9F10-4EAD-415A-BD5B-139AA382B3DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C9B9F10-4EAD-415A-BD5B-139AA382B3DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6C9B9F10-4EAD-415A-BD5B-139AA382B3DD}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8E592D94-E2DD-4490-881B-F8C1DAB11904}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8E592D94-E2DD-4490-881B-F8C1DAB11904}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8E592D94-E2DD-4490-881B-F8C1DAB11904}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8E592D94-E2DD-4490-881B-F8C1DAB11904}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
