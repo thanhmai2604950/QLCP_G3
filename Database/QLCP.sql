@@ -473,7 +473,7 @@ GO
 INSERT [dbo].[PhieuNhapKho] ([MaPhieuNhap], [NgayLap], [TrangThai], [MaNhanVien]) VALUES (N'PN20261201001', CAST(N'2026-12-01T08:00:00.000' AS DateTime), N'Đã xác nhận', N'NV008')
 INSERT [dbo].[PhieuNhapKho] ([MaPhieuNhap], [NgayLap], [TrangThai], [MaNhanVien]) VALUES (N'PN20261205001', CAST(N'2026-12-05T09:00:00.000' AS DateTime), N'Đã xác nhận', N'NV008')
 INSERT [dbo].[PhieuNhapKho] ([MaPhieuNhap], [NgayLap], [TrangThai], [MaNhanVien]) VALUES (N'PN20261212001', CAST(N'2026-12-12T08:30:00.000' AS DateTime), N'Đã xác nhận', N'NV008')
-INSERT [dbo].[PhieuNhapKho] ([MaPhieuNhap], [NgayLap], [TrangThai], [MaNhanVien]) VALUES (N'PN20261215001', CAST(N'2026-12-15T15:00:00.000' AS DateTime), N'Chờ xác nhận', N'NV0008')
+INSERT [dbo].[PhieuNhapKho] ([MaPhieuNhap], [NgayLap], [TrangThai], [MaNhanVien]) VALUES (N'PN20261215001', CAST(N'2026-12-15T15:00:00.000' AS DateTime), N'Chờ xác nhận', N'NV008')
 GO
 INSERT [dbo].[ChiTietPhieuNhap] ([MaPhieuNhap], [MaNguyenVatLieu], [SoLuongNhap]) VALUES (N'PN20261201001', N'NVL001', 20.00)
 INSERT [dbo].[ChiTietPhieuNhap] ([MaPhieuNhap], [MaNguyenVatLieu], [SoLuongNhap]) VALUES (N'PN20261201001', N'NVL002', 15.00)
