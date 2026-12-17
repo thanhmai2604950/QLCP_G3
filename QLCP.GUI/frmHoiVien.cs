@@ -172,17 +172,7 @@ namespace QLCP.GUI
             }
         }
 
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // frmHoiVien
-            // 
-            this.ClientSize = new System.Drawing.Size(282, 253);
-            this.Name = "frmHoiVien";
-            this.ResumeLayout(false);
-
-        }
+        
 
 
         //đoạn này code báo lỗi nên t tạm xoá đi
