@@ -607,3 +607,23 @@ USE [master]
 GO
 ALTER DATABASE [QLCP] SET  READ_WRITE 
 GO
+USE [QLCP]
+GO
+
+-- 1. Cập nhật ràng buộc CHECK của bảng TaiKhoan để cho phép thêm vai trò N'Admin'
+ALTER TABLE [dbo].[TaiKhoan] DROP CONSTRAINT [CK_TaiKhoan_VaiTro]
+GO
+
+ALTER TABLE [dbo].[TaiKhoan] WITH CHECK ADD CONSTRAINT [CK_TaiKhoan_VaiTro]
+CHECK ([VaiTro] IN (N'Admin', N'Quản lý', N'Thu ngân', N'Phục vụ', N'Pha chế', N'Nhân Viên Kho'))
+GO
+
+-- 2. Thêm một nhân viên đại diện cho Admin (vì TaiKhoan yêu cầu khóa ngoại MaNhanVien và NOT NULL)
+INSERT [dbo].[NhanVien] ([MaNhanVien], [HoTen], [NgaySinh], [GioiTinh], [SoDienThoai], [DiaChi], [ViTriCongViec])
+VALUES (N'NV000', N'Quản trị viên Hệ thống', CAST(N'1990-01-01' AS Date), N'Khác', N'0900000000', N'Hệ thống', N'Admin')
+GO
+
+-- 3. Thêm tài khoản Admin (mật khẩu mặc định là '123456' đã băm SHA-256 giống các tài khoản khác)
+INSERT [dbo].[TaiKhoan] ([MaTaiKhoan], [TenDangNhap], [MatKhau], [VaiTro], [TrangThai], [MaNhanVien])
+VALUES (N'TK000', N'admin', N'8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', N'Admin', N'Đang hoạt động', N'NV000')
+GO

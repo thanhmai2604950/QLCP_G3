@@ -33,9 +33,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -47,6 +54,72 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EF_QLCP\Ban.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ChiTietDonHang.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ChiTietPhieuNhap.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ChiTietPhieuXuat.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\DonHang.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\HoaDon.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\HoiVien.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\NguyenVatLieu.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\NhanVien.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\PhieuNhapKho.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\PhieuXuatKho.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\QLCP.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLCP.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\QLCP.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\QLCP.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLCP.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\TaiKhoan.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ThanhToan.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ThanhToanDienTu.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF_QLCP\ThanhToanTienMat.cs">
+      <DependentUpon>QLCP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="frmBan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBan.Designer.cs">
+      <DependentUpon>frmBan.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmHoiVien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -86,6 +159,14 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EntityDeploy Include="EF_QLCP\QLCP.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>QLCP.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="EF_QLCP\QLCP.edmx.diagram">
+      <DependentUpon>QLCP.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -119,6 +200,19 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="EF_QLCP\QLCP.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLCP.edmx</DependentUpon>
+      <LastGenOutput>QLCP.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="EF_QLCP\QLCP.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLCP.edmx</DependentUpon>
+      <LastGenOutput>QLCP.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

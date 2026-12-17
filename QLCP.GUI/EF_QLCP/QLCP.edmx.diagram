@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7719ad0b072e41ef8ab42e8518b82bb8" Name="Diagram1">
+        <EntityTypeShape EntityType="QLCPModel.Ban" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ChiTietDonHang" Width="1.5" PointX="5.25" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ChiTietPhieuNhap" Width="1.5" PointX="5.25" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ChiTietPhieuXuat" Width="1.5" PointX="5.25" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.DonHang" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.HoaDon" Width="1.5" PointX="5.25" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.HoiVien" Width="1.5" PointX="0.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.NguyenVatLieu" Width="1.5" PointX="3" PointY="25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.NhanVien" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.PhieuNhapKho" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.PhieuXuatKho" Width="1.5" PointX="3" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.TaiKhoan" Width="1.5" PointX="3" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ThanhToan" Width="1.5" PointX="5.25" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ThanhToanDienTu" Width="1.5" PointX="7.5" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLCPModel.ThanhToanTienMat" Width="1.5" PointX="7.5" PointY="24" IsExpanded="true" />
+        <AssociationConnector Association="QLCPModel.FK_DonHang_Ban" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ChiTietDonHang_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ChiTietPhieuNhap_NguyenVatLieu" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ChiTietPhieuNhap_PhieuNhapKho" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ChiTietPhieuXuat_NguyenVatLieu" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ChiTietPhieuXuat_PhieuXuatKho" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_DonHang_HoiVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_DonHang_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_HoaDon_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ThanhToan_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_PhieuNhapKho_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_PhieuXuatKho_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_TaiKhoan_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ThanhToanDienTu_ThanhToan" ManuallyRouted="false" />
+        <AssociationConnector Association="QLCPModel.FK_ThanhToanTienMat_ThanhToan" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
