@@ -41,8 +41,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOBan.cs" />
+    <Compile Include="DTOChiTietDonHang.cs" />
+    <Compile Include="DTODonHang.cs" />
     <Compile Include="DTOHoiVien.cs" />
+    <Compile Include="DTOLoaiSanPham.cs" />
     <Compile Include="DTONguyenVatLieu.cs" />
+    <Compile Include="DTOSanPham.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
