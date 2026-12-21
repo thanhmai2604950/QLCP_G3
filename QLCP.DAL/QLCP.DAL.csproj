@@ -43,10 +43,12 @@
   <ItemGroup>
     <Compile Include="DALBan.cs" />
     <Compile Include="DALDonHang.cs" />
+    <Compile Include="DALHoaDon.cs" />
     <Compile Include="DALHoiVien.cs" />
     <Compile Include="DALLoaiSanPham.cs" />
     <Compile Include="DALNguyenVatLieu.cs" />
     <Compile Include="DALSanPham.cs" />
+    <Compile Include="DALThanhToan.cs" />
     <Compile Include="DBConnection.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
