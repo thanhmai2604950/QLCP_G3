@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="DALBan.cs" />
     <Compile Include="DALDonHang.cs" />
+    <Compile Include="DALGiaoMon.cs" />
     <Compile Include="DALHoaDon.cs" />
     <Compile Include="DALHoiVien.cs" />
     <Compile Include="DALLoaiSanPham.cs" />
