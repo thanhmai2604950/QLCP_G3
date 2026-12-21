@@ -47,6 +47,7 @@
     <Compile Include="BLLHoiVien.cs" />
     <Compile Include="BLLLoaiSanPham.cs" />
     <Compile Include="BLLNguyenVatLieu.cs" />
+    <Compile Include="BLLPhaChe.cs" />
     <Compile Include="BLLSanPham.cs" />
     <Compile Include="BLLThanhToan.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

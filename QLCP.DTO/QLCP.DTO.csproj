@@ -47,6 +47,7 @@
     <Compile Include="DTOHoaDonIn.cs" />
     <Compile Include="DTOHoiVien.cs" />
     <Compile Include="DTOLoaiSanPham.cs" />
+    <Compile Include="DTOMonPhaChe.cs" />
     <Compile Include="DTONguyenVatLieu.cs" />
     <Compile Include="DTOSanPham.cs" />
     <Compile Include="DTOThanhToan.cs" />
