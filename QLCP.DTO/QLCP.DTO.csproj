@@ -44,6 +44,8 @@
     <Compile Include="DTOBan.cs" />
     <Compile Include="DTOBaoCao.cs" />
     <Compile Include="DTOChiTietDonHang.cs" />
+    <Compile Include="DTOChiTietPhieuNhap.cs" />
+    <Compile Include="DTOChiTietPhieuXuat.cs" />
     <Compile Include="DTODonHang.cs" />
     <Compile Include="DTOHoaDonIn.cs" />
     <Compile Include="DTOHoiVien.cs" />
@@ -51,6 +53,8 @@
     <Compile Include="DTOMonGiao.cs" />
     <Compile Include="DTOMonPhaChe.cs" />
     <Compile Include="DTONguyenVatLieu.cs" />
+    <Compile Include="DTOPhieuNhap.cs" />
+    <Compile Include="DTOPhieuXuat.cs" />
     <Compile Include="DTOSanPham.cs" />
     <Compile Include="DTOTaiKhoan.cs" />
     <Compile Include="DTOThanhToan.cs" />

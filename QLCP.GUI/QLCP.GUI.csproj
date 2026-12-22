@@ -208,6 +208,18 @@
     <Compile Include="frmPhaChe.Designer.cs">
       <DependentUpon>frmPhaChe.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmPhieuNhapKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPhieuNhapKho.Designer.cs">
+      <DependentUpon>frmPhieuNhapKho.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPhieuXuatKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPhieuXuatKho.Designer.cs">
+      <DependentUpon>frmPhieuXuatKho.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmQuanLyBaoCao.cs">
       <SubType>Form</SubType>
     </Compile>

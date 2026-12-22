@@ -51,6 +51,8 @@
     <Compile Include="BLLLoaiSanPham.cs" />
     <Compile Include="BLLNguyenVatLieu.cs" />
     <Compile Include="BLLPhaChe.cs" />
+    <Compile Include="BLLPhieuNhap.cs" />
+    <Compile Include="BLLPhieuXuat.cs" />
     <Compile Include="BLLSanPham.cs" />
     <Compile Include="BLLTaiKhoan.cs" />
     <Compile Include="BLLThanhToan.cs" />

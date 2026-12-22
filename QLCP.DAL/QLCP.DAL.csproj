@@ -51,6 +51,8 @@
     <Compile Include="DALLoaiSanPham.cs" />
     <Compile Include="DALNguyenVatLieu.cs" />
     <Compile Include="DALPhaChe.cs" />
+    <Compile Include="DALPhieuNhap.cs" />
+    <Compile Include="DALPhieuXuat.cs" />
     <Compile Include="DALSanPham.cs" />
     <Compile Include="DALTaiKhoan.cs" />
     <Compile Include="DALThanhToan.cs" />
