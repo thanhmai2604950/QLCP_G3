@@ -286,6 +286,9 @@
     <Content Include="Reports\rptTonKhoNguyenVatLieu.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Reports\rptLuotMuaHoiVien.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EntityDeploy Include="EF_QLCP\QLCP.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>QLCP.Designer.cs</LastGenOutput>
