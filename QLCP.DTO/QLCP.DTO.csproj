@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTOBan.cs" />
+    <Compile Include="DTOBaoCao.cs" />
     <Compile Include="DTOChiTietDonHang.cs" />
     <Compile Include="DTODonHang.cs" />
     <Compile Include="DTOHoaDonIn.cs" />

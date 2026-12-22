@@ -196,6 +196,12 @@
     <Compile Include="frmPhaChe.Designer.cs">
       <DependentUpon>frmPhaChe.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmQuanLyBaoCao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQuanLyBaoCao.Designer.cs">
+      <DependentUpon>frmQuanLyBaoCao.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmTaoDonMoi.cs">
       <SubType>Form</SubType>
     </Compile>
