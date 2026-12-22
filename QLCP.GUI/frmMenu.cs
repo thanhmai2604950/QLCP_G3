@@ -31,7 +31,7 @@ namespace QLCP.GUI
 
         private const int ChieuCaoNutMenu = 76;
         private int viTriCuonMenu = 0;
-        private const int BuocCuonMenu = 48; 
+        private const int BuocCuonMenu = 48;
 
         public frmMain()
         {
@@ -40,13 +40,13 @@ namespace QLCP.GUI
 
         private void frmMain_Load(object sender, EventArgs e)
         {
-            // 13 nút menu theo luồng: Bán hàng & Phục vụ -> Tồn kho (gồm 3 thẻ) -> Quản trị & Báo cáo
+            // 12 nút menu theo luồng: Bán hàng & Phục vụ -> Tồn kho (gồm 3 thẻ) -> Quản trị & Báo cáo
             tatCaNutMenu = new Button[]
             {
                 btnSoDoBan, btnDatMon, btnThanhToan, btnPhaChe, btnGiaoMon,
                 btnHoaDon, btnHoiVien,
                 btnTonKho,
-                btnLoaiSanPham, btnSanPham, btnNhanVien, btnTaiKhoan, btnThongKe
+                btnThucDon, btnNhanVien, btnTaiKhoan, btnThongKe
             };
 
             GanIconChoMenu();
@@ -67,12 +67,12 @@ namespace QLCP.GUI
             SapXepLaiMenu();
             MoManHinhMacDinh();
         }
-            protected override void OnFormClosed(FormClosedEventArgs e)
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             Application.RemoveMessageFilter(this);
             base.OnFormClosed(e);
         }
-
 
         private string LayVaiTroHienTai()
         {
@@ -242,7 +242,7 @@ namespace QLCP.GUI
         {
             DTOTaiKhoan tk = PhienDangNhap.TaiKhoanHienTai;
 
-            // Tạm thời mở toàn bộ 13 nút cho Quản lý (và chế độ Test) để kiểm tra giao diện
+            // Tạm thời mở toàn bộ 12 nút cho Quản lý (và chế độ Test) để kiểm tra giao diện
             if (tk == null || LaVaiTro(tk.VaiTro, "Quản lý"))
             {
                 DatHienTatCaNut(true);
@@ -307,6 +307,7 @@ namespace QLCP.GUI
             }
             pnlDanhSachMenu.ResumeLayout(true);
         }
+
         public bool PreFilterMessage(ref Message m)
         {
             const int WM_MOUSEWHEEL = 0x020A;
@@ -381,8 +382,7 @@ namespace QLCP.GUI
             btnHoaDon.Image = VeIconMenu("HoaDon", 26);
             btnHoiVien.Image = VeIconMenu("HoiVien", 26);
             btnTonKho.Image = VeIconMenu("TonKho", 26);
-            btnLoaiSanPham.Image = VeIconMenu("LoaiSanPham", 26);
-            btnSanPham.Image = VeIconMenu("SanPham", 26);
+            btnThucDon.Image = VeIconMenu("ThucDon", 26);
             btnNhanVien.Image = VeIconMenu("NhanVien", 26);
             btnTaiKhoan.Image = VeIconMenu("TaiKhoan", 26);
             btnThongKe.Image = VeIconMenu("ThongKe", 26);
@@ -474,26 +474,17 @@ namespace QLCP.GUI
                             g.DrawLine(pen, 23f, 8.5f, 14f, 14f);
                             g.DrawLine(pen, 14f, 14f, 14f, 24.5f);
                             break;
-                        case "LoaiSanPham":
-                            g.DrawPolygon(pen, new PointF[]
-                            {
-                                new PointF(14f, 4f), new PointF(24f, 9f),
-                                new PointF(14f, 14f), new PointF(4f, 9f)
-                            });
-                            g.DrawLines(pen, new PointF[] { new PointF(4f, 14f), new PointF(14f, 19f), new PointF(24f, 14f) });
-                            g.DrawLines(pen, new PointF[] { new PointF(4f, 19f), new PointF(14f, 24f), new PointF(24f, 19f) });
-                            break;
-                        case "SanPham":
-                            g.DrawPolygon(pen, new PointF[]
-                            {
-                                new PointF(14f, 8f), new PointF(4f, 5.5f),
-                                new PointF(4f, 20f), new PointF(14f, 22.5f)
-                            });
-                            g.DrawPolygon(pen, new PointF[]
-                            {
-                                new PointF(14f, 8f), new PointF(24f, 5.5f),
-                                new PointF(24f, 20f), new PointF(14f, 22.5f)
-                            });
+                        case "ThucDon":
+                            VeHinhChuNhatBoGoc(g, pen, 5f, 3f, 18f, 22f, 2.5f);
+                            // Ly cà phê
+                            g.DrawLine(pen, 10f, 8.5f, 16f, 8.5f);
+                            g.DrawLine(pen, 10f, 8.5f, 10f, 11f);
+                            g.DrawLine(pen, 16f, 8.5f, 16f, 11f);
+                            g.DrawArc(pen, 10f, 8f, 6f, 6f, 0f, 180f);
+                            g.DrawArc(pen, 14.5f, 9f, 4f, 3.5f, -90f, 180f);
+                            // Dòng món
+                            g.DrawLine(pen, 9.5f, 17.5f, 18.5f, 17.5f);
+                            g.DrawLine(pen, 9.5f, 21f, 15.5f, 21f);
                             break;
                         case "NhanVien":
                             VeHinhChuNhatBoGoc(g, pen, 4f, 6f, 20f, 16f, 2f);
@@ -545,7 +536,7 @@ namespace QLCP.GUI
             }
         }
 
-        // ==================== SỰ KIỆN 13 NÚT MENU ====================
+        // ==================== SỰ KIỆN 12 NÚT MENU ====================
 
         // 1. Luồng đặt hàng, thanh toán & phục vụ
         private void btnSoDoBan_Click(object sender, EventArgs e)
@@ -590,14 +581,9 @@ namespace QLCP.GUI
         }
 
         // 3. Luồng quản trị & báo cáo
-        private void btnLoaiSanPham_Click(object sender, EventArgs e)
+        private void btnThucDon_Click(object sender, EventArgs e)
         {
-            MoFormTuMenu(new frmLoaiSanPham(), btnLoaiSanPham);
-        }
-
-        private void btnSanPham_Click(object sender, EventArgs e)
-        {
-            MoFormTuMenu(new frmSanPham(), btnSanPham);
+            MoFormTuMenu(new frmThucDon(), btnThucDon);
         }
 
         private void btnNhanVien_Click(object sender, EventArgs e)
