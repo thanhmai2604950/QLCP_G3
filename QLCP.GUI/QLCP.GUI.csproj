@@ -280,6 +280,9 @@
     <EmbeddedResource Include="Reports\rptHoaDon.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
+    <Content Include="Reports\rptTonKhoNguyenVatLieu.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EntityDeploy Include="EF_QLCP\QLCP.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>QLCP.Designer.cs</LastGenOutput>
