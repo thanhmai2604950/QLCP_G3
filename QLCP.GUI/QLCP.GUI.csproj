@@ -259,6 +259,9 @@
     <None Include="QLCP.dbml.layout">
       <DependentUpon>QLCP.dbml</DependentUpon>
     </None>
+    <Content Include="Reports\rptSanPhamBanChay.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
