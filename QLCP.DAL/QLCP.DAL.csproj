@@ -50,12 +50,14 @@
     <Compile Include="DALHoiVien.cs" />
     <Compile Include="DALLoaiSanPham.cs" />
     <Compile Include="DALNguyenVatLieu.cs" />
+    <Compile Include="DALNhanVien.cs" />
     <Compile Include="DALPhaChe.cs" />
     <Compile Include="DALPhieuNhap.cs" />
     <Compile Include="DALPhieuXuat.cs" />
     <Compile Include="DALSanPham.cs" />
     <Compile Include="DALTaiKhoan.cs" />
     <Compile Include="DALThanhToan.cs" />
+    <Compile Include="DALThongTinCaNhan.cs" />
     <Compile Include="DBConnection.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
