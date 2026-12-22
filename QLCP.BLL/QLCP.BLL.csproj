@@ -50,7 +50,6 @@
     <Compile Include="BLLHoiVien.cs" />
     <Compile Include="BLLLoaiSanPham.cs" />
     <Compile Include="BLLNguyenVatLieu.cs" />
-    <Compile Include="BLLNhanVien.cs" />
     <Compile Include="BLLPhaChe.cs" />
     <Compile Include="BLLSanPham.cs" />
     <Compile Include="BLLTaiKhoan.cs" />

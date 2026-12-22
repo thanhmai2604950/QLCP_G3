@@ -50,7 +50,6 @@
     <Compile Include="DALHoiVien.cs" />
     <Compile Include="DALLoaiSanPham.cs" />
     <Compile Include="DALNguyenVatLieu.cs" />
-    <Compile Include="DALNhanVien.cs" />
     <Compile Include="DALPhaChe.cs" />
     <Compile Include="DALSanPham.cs" />
     <Compile Include="DALTaiKhoan.cs" />
