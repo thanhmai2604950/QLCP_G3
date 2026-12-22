@@ -23,20 +23,17 @@
 
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-
             this.pnlTimKiem = new System.Windows.Forms.Panel();
             this.lblTimKiem = new System.Windows.Forms.Label();
             this.pnlOtimKiemVien = new System.Windows.Forms.Panel();
             this.pnlOtimKiemNen = new System.Windows.Forms.Panel();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
-
             this.pnlChucNang = new System.Windows.Forms.Panel();
             this.btnTaoTaiKhoan = new System.Windows.Forms.Button();
             this.btnKhoaTaiKhoan = new System.Windows.Forms.Button();
             this.btnMoKhoa = new System.Windows.Forms.Button();
             this.btnDoiMatKhau = new System.Windows.Forms.Button();
             this.btnPhanQuyen = new System.Windows.Forms.Button();
-
             this.pnlBangWrapper = new System.Windows.Forms.Panel();
             this.pnlKhungBang = new System.Windows.Forms.Panel();
             this.dgvTaiKhoan = new System.Windows.Forms.DataGridView();
@@ -52,9 +49,9 @@
             this.SuspendLayout();
 
             // 
-            // pnlHeader (Banner cam #EA8025 đồng bộ The Coffee House)
+            // pnlHeader (Dải tiêu đề kem cam #FDEBDD đồng bộ Design Tokens)
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(234, 128, 37);
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(253, 235, 221);
             this.pnlHeader.Controls.Add(this.lblTieuDe);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
@@ -63,12 +60,12 @@
             this.pnlHeader.TabIndex = 0;
 
             // 
-            // lblTieuDe (QUẢN LÝ TÀI KHOẢN in hoa, căn giữa)
+            // lblTieuDe (QUẢN LÝ TÀI KHOẢN đậm cam #E8692F, in hoa, căn giữa)
             // 
             this.lblTieuDe.BackColor = System.Drawing.Color.Transparent;
             this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
+            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.lblTieuDe.Location = new System.Drawing.Point(0, 0);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(960, 62);
@@ -77,9 +74,9 @@
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
             // 
-            // pnlTimKiem (Dòng 1 dưới banner: Tìm kiếm + ô nhập lọc tức thì)
+            // pnlTimKiem (Nền nội dung #FFF7F0)
             // 
-            this.pnlTimKiem.BackColor = System.Drawing.Color.White;
+            this.pnlTimKiem.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.pnlTimKiem.Controls.Add(this.lblTimKiem);
             this.pnlTimKiem.Controls.Add(this.pnlOtimKiemVien);
             this.pnlTimKiem.Dock = System.Windows.Forms.DockStyle.Top;
@@ -89,11 +86,11 @@
             this.pnlTimKiem.TabIndex = 1;
 
             // 
-            // lblTimKiem
+            // lblTimKiem (Đỏ nâu #8B2E1F đồng bộ Mẫu A)
             // 
             this.lblTimKiem.AutoSize = true;
             this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTimKiem.ForeColor = System.Drawing.Color.FromArgb(51, 51, 51);
+            this.lblTimKiem.ForeColor = System.Drawing.Color.FromArgb(139, 46, 31);
             this.lblTimKiem.Location = new System.Drawing.Point(24, 19);
             this.lblTimKiem.Name = "lblTimKiem";
             this.lblTimKiem.Size = new System.Drawing.Size(72, 19);
@@ -101,11 +98,11 @@
             this.lblTimKiem.Text = "Tìm kiếm:";
 
             // 
-            // pnlOtimKiemVien (Viền mảnh 1px quanh ô tìm kiếm)
+            // pnlOtimKiemVien (Viền ô nhập 1px #BFA896)
             // 
             this.pnlOtimKiemVien.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlOtimKiemVien.BackColor = System.Drawing.Color.FromArgb(215, 200, 188);
+            this.pnlOtimKiemVien.BackColor = System.Drawing.Color.FromArgb(191, 168, 150);
             this.pnlOtimKiemVien.Controls.Add(this.pnlOtimKiemNen);
             this.pnlOtimKiemVien.Location = new System.Drawing.Point(104, 13);
             this.pnlOtimKiemVien.Name = "pnlOtimKiemVien";
@@ -132,7 +129,7 @@
             this.txtTimKiem.BackColor = System.Drawing.Color.White;
             this.txtTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtTimKiem.ForeColor = System.Drawing.Color.Gray;
+            this.txtTimKiem.ForeColor = System.Drawing.Color.FromArgb(122, 101, 88);
             this.txtTimKiem.Location = new System.Drawing.Point(10, 7);
             this.txtTimKiem.Name = "txtTimKiem";
             this.txtTimKiem.Size = new System.Drawing.Size(810, 18);
@@ -142,9 +139,9 @@
             this.txtTimKiem.TextChanged += new System.EventHandler(this.txtTimKiem_TextChanged);
 
             // 
-            // pnlChucNang (Dòng 2: 5 nút chức năng xếp 1 hàng ngang NGAY TRÊN BẢNG)
+            // pnlChucNang (Nền nội dung #FFF7F0)
             // 
-            this.pnlChucNang.BackColor = System.Drawing.Color.White;
+            this.pnlChucNang.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.pnlChucNang.Controls.Add(this.btnTaoTaiKhoan);
             this.pnlChucNang.Controls.Add(this.btnKhoaTaiKhoan);
             this.pnlChucNang.Controls.Add(this.btnMoKhoa);
@@ -157,12 +154,13 @@
             this.pnlChucNang.TabIndex = 2;
 
             // 
-            // btnTaoTaiKhoan (Nút chính màu cam #EA8025 chữ trắng)
+            // btnTaoTaiKhoan (Nút chính cam #E8692F chữ trắng)
             // 
-            this.btnTaoTaiKhoan.BackColor = System.Drawing.Color.FromArgb(234, 128, 37);
+            this.btnTaoTaiKhoan.BackColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.btnTaoTaiKhoan.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnTaoTaiKhoan.FlatAppearance.BorderSize = 0;
-            this.btnTaoTaiKhoan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(214, 110, 22);
+            this.btnTaoTaiKhoan.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(184, 74, 24);
+            this.btnTaoTaiKhoan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(210, 88, 31);
             this.btnTaoTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTaoTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnTaoTaiKhoan.ForeColor = System.Drawing.Color.White;
@@ -175,16 +173,17 @@
             this.btnTaoTaiKhoan.Click += new System.EventHandler(this.btnTaoTaiKhoan_Click);
 
             // 
-            // btnKhoaTaiKhoan
+            // btnKhoaTaiKhoan (Nút khóa: nền trắng, viền & chữ đỏ #C62828)
             // 
             this.btnKhoaTaiKhoan.BackColor = System.Drawing.Color.White;
             this.btnKhoaTaiKhoan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnKhoaTaiKhoan.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(220, 195, 175);
+            this.btnKhoaTaiKhoan.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(198, 40, 40);
             this.btnKhoaTaiKhoan.FlatAppearance.BorderSize = 1;
-            this.btnKhoaTaiKhoan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 234);
+            this.btnKhoaTaiKhoan.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(255, 205, 210);
+            this.btnKhoaTaiKhoan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 235, 238);
             this.btnKhoaTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKhoaTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnKhoaTaiKhoan.ForeColor = System.Drawing.Color.FromArgb(190, 52, 42);
+            this.btnKhoaTaiKhoan.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
             this.btnKhoaTaiKhoan.Location = new System.Drawing.Point(188, 6);
             this.btnKhoaTaiKhoan.Name = "btnKhoaTaiKhoan";
             this.btnKhoaTaiKhoan.Size = new System.Drawing.Size(148, 36);
@@ -194,13 +193,14 @@
             this.btnKhoaTaiKhoan.Click += new System.EventHandler(this.btnKhoaTaiKhoan_Click);
 
             // 
-            // btnMoKhoa
+            // btnMoKhoa (Nút mở khóa: nền trắng, viền & chữ xanh #2E7D32)
             // 
             this.btnMoKhoa.BackColor = System.Drawing.Color.White;
             this.btnMoKhoa.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMoKhoa.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(220, 195, 175);
+            this.btnMoKhoa.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(46, 125, 50);
             this.btnMoKhoa.FlatAppearance.BorderSize = 1;
-            this.btnMoKhoa.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 234);
+            this.btnMoKhoa.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(200, 230, 201);
+            this.btnMoKhoa.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 245, 233);
             this.btnMoKhoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMoKhoa.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnMoKhoa.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
@@ -213,16 +213,17 @@
             this.btnMoKhoa.Click += new System.EventHandler(this.btnMoKhoa_Click);
 
             // 
-            // btnDoiMatKhau
+            // btnDoiMatKhau (Nút thường: nền trắng, viền & chữ cam #E8692F)
             // 
             this.btnDoiMatKhau.BackColor = System.Drawing.Color.White;
             this.btnDoiMatKhau.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDoiMatKhau.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(220, 195, 175);
+            this.btnDoiMatKhau.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.btnDoiMatKhau.FlatAppearance.BorderSize = 1;
-            this.btnDoiMatKhau.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 234);
+            this.btnDoiMatKhau.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(253, 235, 221);
+            this.btnDoiMatKhau.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 232);
             this.btnDoiMatKhau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDoiMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnDoiMatKhau.ForeColor = System.Drawing.Color.FromArgb(68, 68, 68);
+            this.btnDoiMatKhau.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.btnDoiMatKhau.Location = new System.Drawing.Point(526, 6);
             this.btnDoiMatKhau.Name = "btnDoiMatKhau";
             this.btnDoiMatKhau.Size = new System.Drawing.Size(138, 36);
@@ -232,16 +233,17 @@
             this.btnDoiMatKhau.Click += new System.EventHandler(this.btnDoiMatKhau_Click);
 
             // 
-            // btnPhanQuyen
+            // btnPhanQuyen (Nút thường: nền trắng, viền & chữ cam #E8692F)
             // 
             this.btnPhanQuyen.BackColor = System.Drawing.Color.White;
             this.btnPhanQuyen.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPhanQuyen.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(220, 195, 175);
+            this.btnPhanQuyen.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.btnPhanQuyen.FlatAppearance.BorderSize = 1;
-            this.btnPhanQuyen.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 234);
+            this.btnPhanQuyen.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(253, 235, 221);
+            this.btnPhanQuyen.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 232);
             this.btnPhanQuyen.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPhanQuyen.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnPhanQuyen.ForeColor = System.Drawing.Color.FromArgb(68, 68, 68);
+            this.btnPhanQuyen.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.btnPhanQuyen.Location = new System.Drawing.Point(676, 6);
             this.btnPhanQuyen.Name = "btnPhanQuyen";
             this.btnPhanQuyen.Size = new System.Drawing.Size(132, 36);
@@ -251,9 +253,9 @@
             this.btnPhanQuyen.Click += new System.EventHandler(this.btnPhanQuyen_Click);
 
             // 
-            // pnlBangWrapper (Khoảng đệm đều 24px bao quanh khung bảng)
+            // pnlBangWrapper (Nền nội dung #FFF7F0, đệm 24px quanh khung bảng)
             // 
-            this.pnlBangWrapper.BackColor = System.Drawing.Color.White;
+            this.pnlBangWrapper.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.pnlBangWrapper.Controls.Add(this.pnlKhungBang);
             this.pnlBangWrapper.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlBangWrapper.Location = new System.Drawing.Point(0, 170);
@@ -263,9 +265,9 @@
             this.pnlBangWrapper.TabIndex = 3;
 
             // 
-            // pnlKhungBang (Khung viền sắc nét 1px quanh DataGridView)
+            // pnlKhungBang (Khung viền 1px #E0CBB8 quanh DataGridView)
             // 
-            this.pnlKhungBang.BackColor = System.Drawing.Color.FromArgb(228, 212, 198);
+            this.pnlKhungBang.BackColor = System.Drawing.Color.FromArgb(224, 203, 184);
             this.pnlKhungBang.Controls.Add(this.dgvTaiKhoan);
             this.pnlKhungBang.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlKhungBang.Location = new System.Drawing.Point(24, 6);
@@ -275,7 +277,7 @@
             this.pnlKhungBang.TabIndex = 0;
 
             // 
-            // dgvTaiKhoan (Chỉ tô hàng khi click, không tô cột)
+            // dgvTaiKhoan (Header nâu #6B3E26 chữ trắng, dòng chọn #F9C9A5)
             // 
             this.dgvTaiKhoan.AllowUserToAddRows = false;
             this.dgvTaiKhoan.AllowUserToDeleteRows = false;
@@ -285,33 +287,28 @@
             this.dgvTaiKhoan.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvTaiKhoan.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvTaiKhoan.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-
             headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            headerStyle.BackColor = System.Drawing.Color.FromArgb(253, 241, 229);
+            headerStyle.BackColor = System.Drawing.Color.FromArgb(107, 62, 38);
             headerStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            headerStyle.ForeColor = System.Drawing.Color.FromArgb(148, 68, 14);
+            headerStyle.ForeColor = System.Drawing.Color.White;
             headerStyle.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-            // Khóa màu chọn của tiêu đề cột trùng màu nền -> click ô không bị tô cột
-            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(253, 241, 229);
-            headerStyle.SelectionForeColor = System.Drawing.Color.FromArgb(148, 68, 14);
+            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(107, 62, 38);
+            headerStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dgvTaiKhoan.ColumnHeadersDefaultCellStyle = headerStyle;
             this.dgvTaiKhoan.ColumnHeadersHeight = 42;
             this.dgvTaiKhoan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
             rowStyle.BackColor = System.Drawing.Color.White;
             rowStyle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            rowStyle.ForeColor = System.Drawing.Color.FromArgb(51, 51, 51);
+            rowStyle.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
             rowStyle.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-            rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 232, 208);
-            rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(51, 51, 51);
+            rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(249, 201, 165);
+            rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
             this.dgvTaiKhoan.DefaultCellStyle = rowStyle;
-
-            altRowStyle.BackColor = System.Drawing.Color.FromArgb(255, 250, 245);
+            altRowStyle.BackColor = System.Drawing.Color.FromArgb(255, 243, 232);
             this.dgvTaiKhoan.AlternatingRowsDefaultCellStyle = altRowStyle;
-
             this.dgvTaiKhoan.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTaiKhoan.EnableHeadersVisualStyles = false;
-            this.dgvTaiKhoan.GridColor = System.Drawing.Color.FromArgb(238, 226, 214);
+            this.dgvTaiKhoan.GridColor = System.Drawing.Color.FromArgb(232, 216, 200);
             this.dgvTaiKhoan.MultiSelect = false;
             this.dgvTaiKhoan.Name = "dgvTaiKhoan";
             this.dgvTaiKhoan.ReadOnly = true;
@@ -328,7 +325,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.ClientSize = new System.Drawing.Size(960, 580);
             this.Controls.Add(this.pnlBangWrapper);
             this.Controls.Add(this.pnlChucNang);
@@ -373,4 +370,3 @@
         private System.Windows.Forms.DataGridView dgvTaiKhoan;
     }
 }
-

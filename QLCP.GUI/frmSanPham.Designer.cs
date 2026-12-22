@@ -903,7 +903,6 @@
         private System.Windows.Forms.Panel pnlDonGiaDen;
         private System.Windows.Forms.TextBox txtDonGiaDen;
         private System.Windows.Forms.Button btnTimKiem;
-        private System.Windows.Forms.Button btnXoaBoLoc;
 
         private System.Windows.Forms.DataGridView dgvSanPham;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaSanPham;

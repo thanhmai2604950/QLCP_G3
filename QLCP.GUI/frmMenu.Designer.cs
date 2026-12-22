@@ -20,19 +20,15 @@
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.pnlDanhSachMenu = new System.Windows.Forms.Panel();
 
-            // 15 nút chức năng
+            // 13 nút chức năng
             this.btnSoDoBan = new System.Windows.Forms.Button();
             this.btnDatMon = new System.Windows.Forms.Button();
             this.btnThanhToan = new System.Windows.Forms.Button();
-            this.btnHoaDon = new System.Windows.Forms.Button();
             this.btnPhaChe = new System.Windows.Forms.Button();
             this.btnGiaoMon = new System.Windows.Forms.Button();
+            this.btnHoaDon = new System.Windows.Forms.Button();
             this.btnHoiVien = new System.Windows.Forms.Button();
-
-            this.btnNguyenVatLieu = new System.Windows.Forms.Button();
-            this.btnNhapKho = new System.Windows.Forms.Button();
-            this.btnXuatKho = new System.Windows.Forms.Button();
-
+            this.btnTonKho = new System.Windows.Forms.Button();
             this.btnLoaiSanPham = new System.Windows.Forms.Button();
             this.btnSanPham = new System.Windows.Forms.Button();
             this.btnNhanVien = new System.Windows.Forms.Button();
@@ -59,7 +55,7 @@
             this.pnlDangXuat.SuspendLayout();
             this.SuspendLayout();
 
-            // pnlNguoiDung (Đặt ở TRÊN CÙNG, bấm vào để mở frmThongTinCaNhan)
+            // pnlNguoiDung
             this.pnlNguoiDung.BackColor = System.Drawing.Color.FromArgb(74, 49, 33);
             this.pnlNguoiDung.Controls.Add(this.pnlAvatar);
             this.pnlNguoiDung.Controls.Add(this.lblVaiTro);
@@ -71,7 +67,7 @@
             this.pnlNguoiDung.Size = new System.Drawing.Size(220, 162);
             this.pnlNguoiDung.TabIndex = 0;
 
-            // pnlAvatar (Vẽ hình tròn kem + icon người bằng GDI+)
+            // pnlAvatar
             this.pnlAvatar.BackColor = System.Drawing.Color.FromArgb(74, 49, 33);
             this.pnlAvatar.Location = new System.Drawing.Point(71, 16);
             this.pnlAvatar.Name = "pnlAvatar";
@@ -79,7 +75,7 @@
             this.pnlAvatar.TabIndex = 0;
             this.pnlAvatar.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlAvatar_Paint);
 
-            // lblVaiTro (Nằm ngay dưới avatar, chữ mảnh be nhạt)
+            // lblVaiTro
             this.lblVaiTro.AutoEllipsis = true;
             this.lblVaiTro.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
             this.lblVaiTro.ForeColor = System.Drawing.Color.FromArgb(228, 214, 202);
@@ -90,7 +86,7 @@
             this.lblVaiTro.Text = "Chế độ Test";
             this.lblVaiTro.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // lblTenNguoiDung 
+            // lblTenNguoiDung
             this.lblTenNguoiDung.AutoEllipsis = true;
             this.lblTenNguoiDung.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTenNguoiDung.ForeColor = System.Drawing.Color.White;
@@ -101,7 +97,7 @@
             this.lblTenNguoiDung.Text = "Toàn quyền";
             this.lblTenNguoiDung.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // pnlKeNguoiDung 
+            // pnlKeNguoiDung
             this.pnlKeNguoiDung.BackColor = System.Drawing.Color.FromArgb(56, 36, 24);
             this.pnlKeNguoiDung.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlKeNguoiDung.Location = new System.Drawing.Point(0, 161);
@@ -109,7 +105,7 @@
             this.pnlKeNguoiDung.Size = new System.Drawing.Size(220, 1);
             this.pnlKeNguoiDung.TabIndex = 3;
 
-            // pnlDangXuat 
+            // pnlDangXuat
             this.pnlDangXuat.BackColor = System.Drawing.Color.FromArgb(74, 49, 33);
             this.pnlDangXuat.Controls.Add(this.btnDangXuat);
             this.pnlDangXuat.Controls.Add(this.pnlKeDangXuat);
@@ -146,7 +142,7 @@
             this.btnDangXuat.UseVisualStyleBackColor = false;
             this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
 
-            // 15 NÚT MENU 
+            // 13 NÚT MENU
             TaoKieuNutMenu(this.btnSoDoBan, "btnSoDoBan", "Sơ đồ bàn", 0);
             this.btnSoDoBan.Click += new System.EventHandler(this.btnSoDoBan_Click);
 
@@ -156,11 +152,11 @@
             TaoKieuNutMenu(this.btnThanhToan, "btnThanhToan", "Thanh toán", 2);
             this.btnThanhToan.Click += new System.EventHandler(this.btnThanhToan_Click);
 
-            TaoKieuNutMenu(this.btnGiaoMon, "btnGiaoMon", "Giao món", 3);
-            this.btnGiaoMon.Click += new System.EventHandler(this.btnGiaoMon_Click);
-
-            TaoKieuNutMenu(this.btnPhaChe, "btnPhaChe", "Pha chế", 4);
+            TaoKieuNutMenu(this.btnPhaChe, "btnPhaChe", "Pha chế", 3);
             this.btnPhaChe.Click += new System.EventHandler(this.btnPhaChe_Click);
+
+            TaoKieuNutMenu(this.btnGiaoMon, "btnGiaoMon", "Giao món", 4);
+            this.btnGiaoMon.Click += new System.EventHandler(this.btnGiaoMon_Click);
 
             TaoKieuNutMenu(this.btnHoaDon, "btnHoaDon", "Hóa đơn", 5);
             this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click);
@@ -168,43 +164,35 @@
             TaoKieuNutMenu(this.btnHoiVien, "btnHoiVien", "Hội viên", 6);
             this.btnHoiVien.Click += new System.EventHandler(this.btnHoiVien_Click);
 
-            TaoKieuNutMenu(this.btnNguyenVatLieu, "btnNguyenVatLieu", "Nguyên vật liệu", 7);
-            this.btnNguyenVatLieu.Click += new System.EventHandler(this.btnNguyenVatLieu_Click);
+            TaoKieuNutMenu(this.btnTonKho, "btnTonKho", "Tồn kho", 7);
+            this.btnTonKho.Click += new System.EventHandler(this.btnTonKho_Click);
 
-            TaoKieuNutMenu(this.btnNhapKho, "btnNhapKho", "Nhập kho", 8);
-            this.btnNhapKho.Click += new System.EventHandler(this.btnNhapKho_Click);
-
-            TaoKieuNutMenu(this.btnXuatKho, "btnXuatKho", "Xuất kho", 9);
-            this.btnXuatKho.Click += new System.EventHandler(this.btnXuatKho_Click);
-
-            TaoKieuNutMenu(this.btnLoaiSanPham, "btnLoaiSanPham", "Loại sản phẩm", 10);
+            TaoKieuNutMenu(this.btnLoaiSanPham, "btnLoaiSanPham", "Loại sản phẩm", 8);
             this.btnLoaiSanPham.Click += new System.EventHandler(this.btnLoaiSanPham_Click);
 
-            TaoKieuNutMenu(this.btnSanPham, "btnSanPham", "Sản phẩm", 11);
+            TaoKieuNutMenu(this.btnSanPham, "btnSanPham", "Sản phẩm", 9);
             this.btnSanPham.Click += new System.EventHandler(this.btnSanPham_Click);
 
-            TaoKieuNutMenu(this.btnNhanVien, "btnNhanVien", "Nhân viên", 12);
+            TaoKieuNutMenu(this.btnNhanVien, "btnNhanVien", "Nhân viên", 10);
             this.btnNhanVien.Click += new System.EventHandler(this.btnNhanVien_Click);
 
-            TaoKieuNutMenu(this.btnTaiKhoan, "btnTaiKhoan", "Tài khoản", 13);
+            TaoKieuNutMenu(this.btnTaiKhoan, "btnTaiKhoan", "Tài khoản", 11);
             this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
 
-            TaoKieuNutMenu(this.btnThongKe, "btnThongKe", "Thống kê", 14);
+            TaoKieuNutMenu(this.btnThongKe, "btnThongKe", "Báo cáo", 12);
             this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
 
             // pnlDanhSachMenu
-            this.pnlDanhSachMenu.AutoScroll = true;
+            this.pnlDanhSachMenu.AutoScroll = false;
             this.pnlDanhSachMenu.BackColor = System.Drawing.Color.FromArgb(74, 49, 33);
             this.pnlDanhSachMenu.Controls.Add(this.btnSoDoBan);
             this.pnlDanhSachMenu.Controls.Add(this.btnDatMon);
             this.pnlDanhSachMenu.Controls.Add(this.btnThanhToan);
-            this.pnlDanhSachMenu.Controls.Add(this.btnGiaoMon);
             this.pnlDanhSachMenu.Controls.Add(this.btnPhaChe);
+            this.pnlDanhSachMenu.Controls.Add(this.btnGiaoMon);
             this.pnlDanhSachMenu.Controls.Add(this.btnHoaDon);
             this.pnlDanhSachMenu.Controls.Add(this.btnHoiVien);
-            this.pnlDanhSachMenu.Controls.Add(this.btnNguyenVatLieu);
-            this.pnlDanhSachMenu.Controls.Add(this.btnNhapKho);
-            this.pnlDanhSachMenu.Controls.Add(this.btnXuatKho);
+            this.pnlDanhSachMenu.Controls.Add(this.btnTonKho);
             this.pnlDanhSachMenu.Controls.Add(this.btnLoaiSanPham);
             this.pnlDanhSachMenu.Controls.Add(this.btnSanPham);
             this.pnlDanhSachMenu.Controls.Add(this.btnNhanVien);
@@ -217,7 +205,7 @@
             this.pnlDanhSachMenu.TabIndex = 1;
             this.pnlDanhSachMenu.Resize += new System.EventHandler(this.pnlDanhSachMenu_Resize);
 
-            // pnlMenu 
+            // pnlMenu
             this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(74, 49, 33);
             this.pnlMenu.Controls.Add(this.pnlDanhSachMenu);
             this.pnlMenu.Controls.Add(this.pnlDangXuat);
@@ -235,7 +223,6 @@
             this.pnlNoiDung.Name = "pnlNoiDung";
             this.pnlNoiDung.Size = new System.Drawing.Size(1020, 700);
             this.pnlNoiDung.TabIndex = 1;
-
 
             // frmMain
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -291,19 +278,14 @@
         private System.Windows.Forms.Panel pnlKeDangXuat;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlNoiDung;
-
         private System.Windows.Forms.Button btnSoDoBan;
         private System.Windows.Forms.Button btnDatMon;
         private System.Windows.Forms.Button btnThanhToan;
-        private System.Windows.Forms.Button btnHoaDon;
         private System.Windows.Forms.Button btnPhaChe;
         private System.Windows.Forms.Button btnGiaoMon;
+        private System.Windows.Forms.Button btnHoaDon;
         private System.Windows.Forms.Button btnHoiVien;
-
-        private System.Windows.Forms.Button btnNguyenVatLieu;
-        private System.Windows.Forms.Button btnNhapKho;
-        private System.Windows.Forms.Button btnXuatKho;
-
+        private System.Windows.Forms.Button btnTonKho;
         private System.Windows.Forms.Button btnLoaiSanPham;
         private System.Windows.Forms.Button btnSanPham;
         private System.Windows.Forms.Button btnNhanVien;
