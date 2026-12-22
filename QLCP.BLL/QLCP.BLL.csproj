@@ -42,7 +42,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BLLBan.cs" />
+    <Compile Include="BLLBaoCao.cs" />
     <Compile Include="BLLDonHang.cs" />
+    <Compile Include="BLLGiaoMon.cs" />
     <Compile Include="BLLHoaDon.cs" />
     <Compile Include="BLLHoiVien.cs" />
     <Compile Include="BLLLoaiSanPham.cs" />

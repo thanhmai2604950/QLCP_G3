@@ -42,11 +42,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTOBan.cs" />
+    <Compile Include="DTOBaoCao.cs" />
     <Compile Include="DTOChiTietDonHang.cs" />
     <Compile Include="DTODonHang.cs" />
     <Compile Include="DTOHoaDonIn.cs" />
     <Compile Include="DTOHoiVien.cs" />
     <Compile Include="DTOLoaiSanPham.cs" />
+    <Compile Include="DTOMonGiao.cs" />
     <Compile Include="DTOMonPhaChe.cs" />
     <Compile Include="DTONguyenVatLieu.cs" />
     <Compile Include="DTOSanPham.cs" />
