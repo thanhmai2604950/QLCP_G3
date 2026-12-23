@@ -25,27 +25,67 @@ namespace QLCP.GUI
         private DTODonHang donHangHienTai;
         private List<DTOChiTietDonHang> dsChiTietHienTai = new List<DTOChiTietDonHang>();
         private bool dangNapDuLieu = true;
+        private static string maDonDangLam; // static: giữ lại khi chuyển màn hình
+
+        // Lưu màu gốc: [0] = nền, [1] = chữ, [2] = viền
+        private readonly Dictionary<Button, Color[]> mauGoc = new Dictionary<Button, Color[]>();
+
+        private class LopPhuToi : Form
+        {
+            public LopPhuToi()
+            {
+                FormBorderStyle = FormBorderStyle.None;
+                StartPosition = FormStartPosition.Manual;
+                ShowInTaskbar = false;
+                BackColor = Color.Black;
+                Opacity = 0.55; // độ tối
+            }
+
+            protected override bool ShowWithoutActivation { get { return true; } }
+
+            protected override CreateParams CreateParams
+            {
+                get
+                {
+                    CreateParams cp = base.CreateParams;
+                    cp.ExStyle |= 0x08000000; // không giành focus của màn hình chính
+                    return cp;
+                }
+            }
+        }
+
+        private LopPhuToi lopPhu;
+        private frmTaoDonMoi formTao;
+        private Form cuaSoChinh;
 
         public frmDatMon(string maNV = null, string maDH = null)
         {
             InitializeComponent();
             maNVHienTai = maNV;
             maDHKhoiTao = maDH;
+            SizeChanged += (s, e) => LenLichLopPhu();
         }
 
         private void frmDatMon_Load(object sender, EventArgs e)
         {
             SendMessage(txtTimMon.Handle, EM_SETCUEBANNER, 0, "Nhập mã hoặc tên món...");
 
+            bool taiThanhCong = false;
             try
             {
                 dangNapDuLieu = true;
                 NapDanhMucLoai();
                 NapThucDon();
 
-                if (!string.IsNullOrWhiteSpace(maDHKhoiTao))
-                    TaiLaiDonHang(maDHKhoiTao);
+                string maCanMo = !string.IsNullOrWhiteSpace(maDHKhoiTao) ? maDHKhoiTao : maDonDangLam;
+
+                if (!string.IsNullOrWhiteSpace(maCanMo))
+                    TaiLaiDonHang(maCanMo);
                 else
+                    LamMoiKhungDonHang();
+
+                taiThanhCong = true;
+                if (donHangHienTai != null && donHangHienTai.TrangThai != "Chưa thanh toán")
                     LamMoiKhungDonHang();
             }
             catch (Exception ex)
@@ -56,6 +96,13 @@ namespace QLCP.GUI
             finally
             {
                 dangNapDuLieu = false;
+            }
+
+            // Vào từ menu (không có sẵn mã đơn) -> tự mở cửa sổ tạo đơn
+            if (taiThanhCong && string.IsNullOrWhiteSpace(maDHKhoiTao))
+            {
+                // BeginInvoke: đợi màn hình Đặt món hiện xong rồi mới mở
+                BeginInvoke((Action)(() => btnTaoDonMoi_Click(btnTaoDonMoi, EventArgs.Empty)));
             }
         }
 
@@ -133,6 +180,7 @@ namespace QLCP.GUI
             bool coDon = donHangHienTai != null && donHangHienTai.TrangThai == "Chưa thanh toán";
             bool coMon = dsChiTietHienTai.Count > 0;
 
+            pnlMain.Enabled = coDon; // chặn cả bàn phím ở khu giữa
             btnThemMon.Enabled = coDon;
             btnSuaMon.Enabled = coDon && coMon;
             btnXoaMon.Enabled = coDon && coMon;
@@ -141,8 +189,71 @@ namespace QLCP.GUI
             btnThanhToan.Enabled = coDon && coMon;
 
             btnThanhToan.BackColor = btnThanhToan.Enabled
-                ? Color.FromArgb(217, 107, 39)
+                ? Color.FromArgb(232, 105, 47)
                 : Color.FromArgb(228, 200, 178);
+            maDonDangLam = coDon ? donHangHienTai.MaDonHang : null;
+
+            btnTaoDonMoi.Enabled = !coDon;
+            btnTaoDonMoi.BackColor = coDon ? Color.FromArgb(200, 200, 200) : Color.FromArgb(232, 105, 47);
+            btnTaoDonMoi.FlatAppearance.BorderColor = btnTaoDonMoi.BackColor;
+            LenLichLopPhu();
+        }
+
+        private void LenLichLopPhu()
+        {
+            // Đợi giao diện vẽ xong rồi mới phủ
+            if (IsHandleCreated && !IsDisposed)
+                BeginInvoke((Action)CapNhatLopPhu);
+        }
+
+        private void CapNhatLopPhu()
+        {
+            if (IsDisposed) return;
+
+            if (cuaSoChinh == null)
+            {
+                cuaSoChinh = TopLevelControl as Form;
+                if (cuaSoChinh == null) return;
+                cuaSoChinh.Move += CuaSoChinh_ThayDoi;
+                cuaSoChinh.Resize += CuaSoChinh_ThayDoi;
+                Disposed += DonLopPhu;
+            }
+
+            if (cuaSoChinh.WindowState == FormWindowState.Minimized) return;
+
+            bool coDon = donHangHienTai != null && donHangHienTai.TrangThai == "Chưa thanh toán";
+            if (coDon && formTao == null)
+            {
+                if (lopPhu != null) lopPhu.Hide();
+                return;
+            }
+
+            if (lopPhu == null) lopPhu = new LopPhuToi();
+            lopPhu.Bounds = RectangleToScreen(ClientRectangle);
+
+            Region vung = new Region(new Rectangle(Point.Empty, lopPhu.Size));
+            if (formTao == null) // chừa lỗ cho nút Tạo đơn mới
+                vung.Exclude(RectangleToClient(btnTaoDonMoi.RectangleToScreen(btnTaoDonMoi.ClientRectangle)));
+            lopPhu.Region = vung;
+
+            if (!lopPhu.Visible) lopPhu.Show(cuaSoChinh);
+        }
+
+        private void CuaSoChinh_ThayDoi(object sender, EventArgs e)
+        {
+            CapNhatLopPhu();
+        }
+
+        private void DonLopPhu(object sender, EventArgs e)
+        {
+            cuaSoChinh.Move -= CuaSoChinh_ThayDoi;
+            cuaSoChinh.Resize -= CuaSoChinh_ThayDoi;
+            if (formTao != null)
+            {
+                formTao.FormClosed -= FormTao_FormClosed;
+                formTao.Dispose();
+            }
+            if (lopPhu != null) lopPhu.Dispose();
         }
 
         private void txtTimMon_TextChanged(object sender, EventArgs e)
@@ -175,25 +286,42 @@ namespace QLCP.GUI
 
         private void btnTaoDonMoi_Click(object sender, EventArgs e)
         {
-            using (frmTaoDonMoi f = new frmTaoDonMoi())
-            {
-                if (f.ShowDialog(this) != DialogResult.OK) return;
+            if (formTao != null) return;
 
-                try
-                {
-                    DTODonHang dhMoi = bllDonHang.TaoDonHang(f.HinhThucDaChon, f.MaBanDaChon, maNVHienTai);
-                    TaiLaiDonHang(dhMoi.MaDonHang);
-                    MessageBox.Show("Đã tạo đơn hàng " + dhMoi.MaDonHang + " thành công!", "Thông báo",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Không tạo được đơn hàng: " + ex.Message, "Lỗi",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
+            formTao = new frmTaoDonMoi { StartPosition = FormStartPosition.Manual, ShowInTaskbar = false };
+            formTao.FormClosed += FormTao_FormClosed;
+            CapNhatLopPhu();
+            if (lopPhu == null) return;
+
+            Rectangle khung = lopPhu.Bounds;
+            formTao.Location = new Point(
+                khung.Left + (khung.Width - formTao.Width) / 2,
+                khung.Top + (khung.Height - formTao.Height) / 2);
+            formTao.Show(lopPhu); // không dùng ShowDialog nên menu vẫn bấm được
         }
 
+        private void FormTao_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            frmTaoDonMoi f = (frmTaoDonMoi)sender;
+            f.Hide(); // Ẩn ngay cửa sổ Tạo đơn trước khi hiện MessageBox
+            formTao = null;
+            CapNhatLopPhu();
+
+            if (f.DialogResult != DialogResult.OK) return;
+
+            try
+            {
+                DTODonHang dhMoi = bllDonHang.TaoDonHang(f.HinhThucDaChon, f.MaBanDaChon, maNVHienTai);
+                TaiLaiDonHang(dhMoi.MaDonHang);
+                MessageBox.Show("Đã tạo đơn hàng " + dhMoi.MaDonHang + " thành công!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không tạo được đơn hàng: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void btnThemMon_Click(object sender, EventArgs e)
         {
             ThemMonDangChon();
@@ -394,22 +522,13 @@ namespace QLCP.GUI
 
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
-            if (donHangHienTai == null || dsChiTietHienTai.Count == 0)
-            {
-                MessageBox.Show("Đơn hàng chưa có món, không thể thanh toán!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            if (donHangHienTai == null || dsChiTietHienTai.Count == 0) return;
 
-            // Khi nhóm làm xong frmThanhToan (UC-7.1), thay MessageBox bằng:
-            // using (frmThanhToan f = new frmThanhToan(donHangHienTai.MaDonHang))
-            // {
-            //     if (f.ShowDialog(this) == DialogResult.OK) LamMoiKhungDonHang();
-            // }
-            MessageBox.Show(
-                string.Format("Đơn {0} (Tổng: {1:N0} đ) sẵn sàng chuyển sang màn hình Thanh toán.",
-                    donHangHienTai.MaDonHang, donHangHienTai.TongTien),
-                "Chuyển thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            frmMain main = TopLevelControl as frmMain;
+            if (main == null) return;
+
+            string maDH = donHangHienTai.MaDonHang;
+            main.BeginInvoke((Action)(() => main.MoThanhToan(maDH)));
         }
     }
 }

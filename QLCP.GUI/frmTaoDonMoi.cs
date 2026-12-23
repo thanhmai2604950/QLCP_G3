@@ -23,6 +23,15 @@ namespace QLCP.GUI
             try
             {
                 List<DTOBan> dsBanTrong = bllBan.LayBanTrong();
+
+                // Hiện trạng thái kế bên tên bàn (phải gắn trước khi gán DataSource)
+                cboBan.FormattingEnabled = true;
+                cboBan.Format += (s, ev) =>
+                {
+                    DTOBan ban = ev.ListItem as DTOBan;
+                    if (ban != null) ev.Value = ban.TenBan + " (Trống)";
+                };
+
                 cboBan.DisplayMember = "TenBan";
                 cboBan.ValueMember = "MaBan";
                 cboBan.DataSource = dsBanTrong;
@@ -41,7 +50,6 @@ namespace QLCP.GUI
 
             CapNhatGiaoDienBan();
         }
-
         private void rdoHinhThuc_CheckedChanged(object sender, EventArgs e)
         {
             CapNhatGiaoDienBan();

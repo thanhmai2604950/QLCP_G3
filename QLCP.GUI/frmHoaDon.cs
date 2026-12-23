@@ -14,6 +14,9 @@ namespace QLCP.GUI
         private static readonly CultureInfo VN = new CultureInfo("vi-VN");
         private readonly BLLHoaDon bus = new BLLHoaDon();
         private readonly bool duocIn;
+        // Chờ người dùng chọn xong rồi mới vẽ report, tránh ngắt ngang lần vẽ trước
+        private readonly Timer henVe = new Timer { Interval = 300 };
+        private bool dangVe;
 
         // vaiTro: vai trò của người đăng nhập; maHoaDon: truyền vào khi mở từ form thanh toán
         public frmHoaDon(string vaiTro, string maHoaDon = null)
@@ -32,13 +35,25 @@ namespace QLCP.GUI
 
             btnTim.Click += (s, e) => TraCuu();
             btnIn.Click += (s, e) => InHoaDon();
-            dgvHoaDon.SelectionChanged += (s, e) => HienHoaDon();
+            dgvHoaDon.SelectionChanged += (s, e) => HenVeHoaDon();
+            henVe.Tick += (s, e) =>
+            {
+                if (dangVe) return; // đang vẽ thì đợi lượt sau
+                henVe.Stop();
+                HienHoaDon();
+            };
+            Disposed += (s, e) => henVe.Dispose();
             chkNgay.CheckedChanged += (s, e) => dtpTu.Enabled = dtpDen.Enabled = chkNgay.Checked;
             dtpTu.Enabled = dtpDen.Enabled = chkNgay.Checked;
-            rpv.RenderingComplete += (s, e) => btnIn.Enabled = duocIn && e.Exception == null;
+            rpv.RenderingComplete += (s, e) =>
+            {
+                dangVe = false;
+                btnIn.Enabled = duocIn && e.Exception == null;
+            };
             rpv.ReportError += (s, e) =>
             {
                 e.Handled = true;
+                dangVe = false;
                 BaoLoi("Không hiển thị được hóa đơn", e.Exception);
             };
             Shown += (s, e) => TraCuu();
@@ -82,9 +97,8 @@ namespace QLCP.GUI
                     chkNgay.Checked ? dtpTu.Value : (DateTime?)null,
                     chkNgay.Checked ? dtpDen.Value : (DateTime?)null);
 
-                XoaXemTruoc();
                 dgvHoaDon.DataSource = ds;
-                HienHoaDon();
+                HenVeHoaDon();
 
                 if (ds.Count == 0)
                     MessageBox.Show("Không tìm thấy hóa đơn.", "Thông báo");
@@ -93,6 +107,12 @@ namespace QLCP.GUI
             {
                 BaoLoi("Không tra cứu được", ex);
             }
+        }
+
+        private void HenVeHoaDon()
+        {
+            henVe.Stop();
+            henVe.Start();
         }
 
         private void XoaXemTruoc()
@@ -121,10 +141,13 @@ namespace QLCP.GUI
                     new ReportParameter("ThanhToan", ThongTinThanhToan(hd))
                 });
                 rpv.SetDisplayMode(DisplayMode.PrintLayout);
+                rpv.ZoomMode = ZoomMode.PageWidth; // phải đặt sau SetDisplayMode
+                dangVe = true;
                 rpv.RefreshReport();
             }
             catch (Exception ex)
             {
+                dangVe = false;
                 BaoLoi("Không hiển thị được hóa đơn", ex);
             }
         }

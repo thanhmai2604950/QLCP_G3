@@ -11,8 +11,8 @@ namespace QLCP.BLL
         public const string PhuongThucTienMat = "Tiền mặt";
         public const string PhuongThucDienTu = "Điện tử";
 
-        // Quy tắc tích điểm mặc định: 10.000 VNĐ = 1 điểm (chỉnh lại tại đây theo quy định cửa hàng)
-        public const decimal TyLeQuyDoiDiem = 10000m;
+        // Quy tắc tích điểm: 1.000 VNĐ = 1 điểm
+        public const decimal TyLeQuyDoiDiem = 1000m;
 
         // Giới hạn kiểu DECIMAL(12, 0) trong CSDL
         private const decimal GiaTriTienToiDa = 999999999999m;

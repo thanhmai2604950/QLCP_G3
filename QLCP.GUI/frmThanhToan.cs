@@ -63,17 +63,85 @@ namespace QLCP.GUI
 
         private void frmThanhToan_Load(object sender, EventArgs e)
         {
-            if (cboDichVuDienTu.Items.Count > 0)
+            if (cboDichVuDienTu.Items.Count > 0) cboDichVuDienTu.SelectedIndex = 0;
+            CapNhatGiaoDienPhuongThuc();
+            grpDonCho.Visible = false; // bỏ danh sách chờ
+            txtMaThamChieu.ReadOnly = true;
+            txtMaThamChieu.BackColor = Color.FromArgb(240, 240, 240);
+            lblMaThamChieuNote.Text = "(Hệ thống tự sinh)";
+            lblGhiChuDienTu.Text = "Hệ thống gửi mã đơn và số tiền tới dịch vụ đã chọn. " +
+                "Nếu giao dịch thất bại hoặc quá hạn, vui lòng thanh toán lại cho đến khi thành công.";
+            TaoMaThamChieu();
+
+            if (string.IsNullOrWhiteSpace(_maDonHangBanDau))
             {
-                cboDichVuDienTu.SelectedIndex = 0;
+                HienThiThongTinDonHang(null);
+                pnlMain.Enabled = false;
+                PhuToi.Gan(this, "Chưa có đơn cần thanh toán.\nHãy vào Đặt món và bấm Thanh toán.");
+                return;
+            }
+            pnlActions.SizeChanged += (s, ev) => XepNutThaoTac();
+            XepNutThaoTac();
+            btnDong.Text = "← Quay lại đơn hàng";
+
+            try
+            {
+                TaiMotDon();
+            }
+            catch (Exception ex)
+            {
+                btnXacNhanThanhToan.Enabled = false;
+                MessageBox.Show("Không tải được đơn hàng: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void XepNutThaoTac()
+        {
+            const int khoangCach = 8;
+            int rong = pnlActions.ClientSize.Width - khoangCach * 2;
+
+            // Xác nhận 42%, In hóa đơn 23%, Quay lại phần còn lại (35%)
+            btnXacNhanThanhToan.Width = rong * 42 / 100;
+
+            btnInHoaDon.Left = btnXacNhanThanhToan.Right + khoangCach;
+            btnInHoaDon.Width = rong * 23 / 100;
+
+            btnDong.Left = btnInHoaDon.Right + khoangCach;
+            btnDong.Width = pnlActions.ClientSize.Width - btnDong.Left;
+        }
+        private void TaiMotDon()
+        {
+            _donHangHienTai = _bll.LayDanhSachDonChoThanhToan(null).Find(d =>
+                string.Equals(d.MaDonHang, _maDonHangBanDau, StringComparison.OrdinalIgnoreCase));
+
+            _chiTietHienTai = _donHangHienTai == null
+                ? new List<DTOChiTietDonHang>()
+                : _bll.LayChiTietDonHang(_donHangHienTai.MaDonHang);
+
+            dgvChiTiet.DataSource = null;
+            dgvChiTiet.DataSource = _chiTietHienTai;
+
+            if (_donHangHienTai != null)
+            {
+                decimal tong = 0m;
+                foreach (DTOChiTietDonHang item in _chiTietHienTai)
+                    tong += (decimal)item.SoLuong * item.DonGia;
+
+                _donHangHienTai.TongTien = tong;
+                _donHangHienTai.SoDongMon = _chiTietHienTai.Count;
             }
 
-            CapNhatGiaoDienPhuongThuc();
-            TaiDanhSachDonCho(null, _maDonHangBanDau);
+            HienThiThongTinDonHang(_donHangHienTai);
+            btnXacNhanThanhToan.Enabled = _donHangHienTai != null;
         }
-
         private void TaiDanhSachDonCho(string tuKhoa, string maDonCanChon)
         {
+            if (!string.IsNullOrWhiteSpace(_maDonHangBanDau))
+            {
+                grpDonCho.Visible = false; // ẩn danh sách, chi tiết món tự giãn ra
+                TaiMotDon();
+                return;
+            }
             try
             {
                 _dangTaiDuLieu = true;
@@ -453,9 +521,18 @@ namespace QLCP.GUI
 
             if (!ketQua.ThanhCong)
             {
-                MessageBox.Show(ketQua.ThongBao, "Thanh toán không thành công",
+                string loi = rdoDienTu.Checked && chkGiaLapThatBai.Checked
+                    ? "Giao dịch thất bại hoặc quá hạn."
+                    : ketQua.ThongBao;
+
+                MessageBox.Show(loi + "\nVui lòng thực hiện thanh toán lại.", "Thanh toán không thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
-                if (rdoTienMat.Checked)
+
+                if (rdoDienTu.Checked)
+                {
+                    TaoMaThamChieu(); // mỗi lần thử lại dùng mã mới
+                }
+                else
                 {
                     txtTienKhachDua.Focus();
                     txtTienKhachDua.SelectAll();
@@ -468,6 +545,7 @@ namespace QLCP.GUI
             KetQuaThanhToanCuoi = ketQua;
             DaThanhToanThanhCong = true;
 
+            rtbHoaDonPreview.Text = TaoNoiDungHoaDonText(ketQua);
             rtbHoaDonPreview.Text = TaoNoiDungHoaDonText(ketQua);
             btnInHoaDon.Enabled = true;
 
@@ -492,8 +570,13 @@ namespace QLCP.GUI
             MessageBox.Show(thongBao.ToString(), "Thành công",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            _giuHoaDonSauKhiTaiLai = true;
-            TaiDanhSachDonCho(txtTimKiem.Text, null);
+            // Đã trả tiền: khóa nút xác nhận, mở lại menu
+            btnXacNhanThanhToan.Enabled = false;
+            grpPhuongThuc.Enabled = false;
+            btnDong.Text = "Đóng";
+
+            frmMain main = TopLevelControl as frmMain;
+            if (main != null) main.KhoaMenu(false);
         }
 
         private void btnInHoaDon_Click(object sender, EventArgs e)
@@ -509,11 +592,6 @@ namespace QLCP.GUI
             {
                 printDocHoaDon.DocumentName = _ketQuaHoaDonHienTai.HoaDon.MaHoaDon;
                 printPreviewHoaDon.ShowDialog(this);
-            }
-            catch (InvalidPrinterException)
-            {
-                MessageBox.Show("Lỗi máy in", "Lỗi in hóa đơn",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception)
             {
@@ -731,11 +809,21 @@ namespace QLCP.GUI
 
         private void btnDong_Click(object sender, EventArgs e)
         {
-            if (DaThanhToanThanhCong)
+            frmMain main = TopLevelControl as frmMain;
+            if (main == null || string.IsNullOrWhiteSpace(_maDonHangBanDau))
             {
-                DialogResult = DialogResult.OK;
+                Close();
+                return;
             }
-            Close();
+
+            if (DaThanhToanThanhCong)
+                main.BeginInvoke((Action)(() => main.VeManHinhThanhToan()));
+            else
+                main.BeginInvoke((Action)(() => main.QuayLaiDatMon(_maDonHangBanDau)));
+        }
+        private void TaoMaThamChieu()
+        {
+            txtMaThamChieu.Text = "GD" + DateTime.Now.ToString("yyyyMMddHHmmssfff");
         }
     }
 }

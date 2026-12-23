@@ -170,6 +170,7 @@ namespace QLCP.GUI
 
         private void MoThongTinCaNhan_Click(object sender, EventArgs e)
         {
+            if (dangThanhToan) return;
             DanhDauNutDangChon(null);
             MoManHinhCon(new frmThongTinCaNhan());
         }
@@ -210,8 +211,37 @@ namespace QLCP.GUI
 
         private void MoFormTuMenu(Form formCon, Button nutMenu)
         {
+            if (dangThanhToan) return;
             DanhDauNutDangChon(nutMenu);
             MoManHinhCon(formCon);
+        }
+        private bool dangThanhToan = false;
+        public void KhoaMenu(bool khoa)
+        {
+            dangThanhToan = khoa; // không dùng Enabled nên menu không bị đổi màu
+        }
+
+        public void QuayLaiDatMon(string maDH)
+        {
+            KhoaMenu(false);
+            MoFormTuMenu(new frmDatMon(LayMaNhanVienHienTai(), maDH), btnDatMon);
+        }
+        public void MoThanhToan(string maDH)
+        {
+            MoFormTuMenu(new frmThanhToan(maDH), btnThanhToan);
+            KhoaMenu(true);
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (dangThanhToan && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                MessageBox.Show("Vui lòng xác nhận thanh toán hoặc quay lại đơn hàng trước khi thoát.",
+                    "Đang thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            base.OnFormClosing(e);
         }
 
         private void DanhDauNutDangChon(Button nutMoi)
@@ -310,6 +340,12 @@ namespace QLCP.GUI
 
         public bool PreFilterMessage(ref Message m)
         {
+            // 0x200 - 0x209: di chuột và bấm chuột
+            if (dangThanhToan && m.Msg >= 0x0200 && m.Msg <= 0x0209)
+            {
+                Control c = Control.FromHandle(m.HWnd);
+                if (c != null && (c == pnlMenu || pnlMenu.Contains(c))) return true;
+            }
             const int WM_MOUSEWHEEL = 0x020A;
             if (m.Msg == WM_MOUSEWHEEL && this.Visible && !this.IsDisposed && Form.ActiveForm == this)
             {
@@ -604,6 +640,7 @@ namespace QLCP.GUI
         // 4. Đăng xuất
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
+            if (dangThanhToan) return;
             DialogResult kq = MessageBox.Show(
                 "Bạn có chắc chắn muốn đăng xuất không?",
                 "Xác nhận đăng xuất",
@@ -616,6 +653,11 @@ namespace QLCP.GUI
                 DaDangXuat = true;
                 this.Close();
             }
+        }
+        public void VeManHinhThanhToan()
+        {
+            KhoaMenu(false);
+            MoFormTuMenu(new frmThanhToan(), btnThanhToan); // không có mã đơn -> phủ tối
         }
     }
 }
