@@ -274,6 +274,7 @@
     <Compile Include="frmTonKho.Designer.cs">
       <DependentUpon>frmTonKho.cs</DependentUpon>
     </Compile>
+    <Compile Include="PhanQuyen.cs" />
     <Compile Include="PhienDangNhap.cs" />
     <Compile Include="PhuToi.cs">
       <SubType>Form</SubType>

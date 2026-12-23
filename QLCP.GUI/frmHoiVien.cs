@@ -24,6 +24,8 @@ namespace QLCP.GUI
         private void frmHoiVien_Load(object sender, EventArgs e)
         {
             TaiDanhSach("");
+            var tk = PhienDangNhap.TaiKhoanHienTai;
+            btnXoa.Visible = tk == null || tk.VaiTro == "Quản lý" || tk.VaiTro == "Admin";
         }
 
         private void TaiDanhSach(string tuKhoa)

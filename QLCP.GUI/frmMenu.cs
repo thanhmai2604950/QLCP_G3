@@ -43,10 +43,8 @@ namespace QLCP.GUI
             // 12 nút menu theo luồng: Bán hàng & Phục vụ -> Tồn kho (gồm 3 thẻ) -> Quản trị & Báo cáo
             tatCaNutMenu = new Button[]
             {
-                btnSoDoBan, btnDatMon, btnThanhToan, btnPhaChe, btnGiaoMon,
-                btnHoaDon, btnHoiVien,
-                btnTonKho,
-                btnThucDon, btnNhanVien, btnTaiKhoan, btnThongKe
+            btnDatMon, btnThanhToan, btnPhaChe, btnGiaoMon, btnHoaDon, btnSoDoBan,
+            btnThucDon, btnTonKho, btnHoiVien, btnNhanVien, btnTaiKhoan, btnThongKe
             };
 
             GanIconChoMenu();
@@ -272,37 +270,30 @@ namespace QLCP.GUI
         {
             DTOTaiKhoan tk = PhienDangNhap.TaiKhoanHienTai;
 
-            // Tạm thời mở toàn bộ 12 nút cho Quản lý (và chế độ Test) để kiểm tra giao diện
-            if (tk == null || LaVaiTro(tk.VaiTro, "Quản lý"))
+            // Chế độ Test và Admin: mở hết
+            if (tk == null || LaVaiTro(tk.VaiTro, "Admin"))
             {
                 DatHienTatCaNut(true);
                 return;
             }
 
             DatHienTatCaNut(false);
+            Button[] duocPhep = new Button[0];
 
-            if (LaVaiTro(tk.VaiTro, "Thu ngân"))
-            {
-                btnSoDoBan.Visible = true;
-                btnDatMon.Visible = true;
-                btnThanhToan.Visible = true;
-                btnHoaDon.Visible = true;
-                btnHoiVien.Visible = true;
-            }
-            else if (LaVaiTro(tk.VaiTro, "Pha chế"))
-            {
-                btnPhaChe.Visible = true;
-            }
+            if (LaVaiTro(tk.VaiTro, "Quản lý"))
+                duocPhep = new[] { btnHoaDon, btnSoDoBan, btnThucDon, btnTonKho,
+                           btnHoiVien, btnNhanVien, btnTaiKhoan, btnThongKe };
+            else if (LaVaiTro(tk.VaiTro, "Thu ngân"))
+                duocPhep = new[] { btnDatMon, btnThanhToan, btnGiaoMon, btnHoaDon,
+                           btnSoDoBan, btnThucDon, btnHoiVien };
             else if (LaVaiTro(tk.VaiTro, "Phục vụ"))
-            {
-                btnGiaoMon.Visible = true;
-                btnSoDoBan.Visible = true;
-            }
+                duocPhep = new[] { btnGiaoMon, btnSoDoBan, btnThucDon };
+            else if (LaVaiTro(tk.VaiTro, "Pha chế"))
+                duocPhep = new[] { btnPhaChe };
             else if (LaVaiTro(tk.VaiTro, "Nhân Viên Kho"))
-            {
-                // Chỉ hiện nhóm Tồn kho (gồm 3 thẻ Nguyên vật liệu, Nhập kho, Xuất kho)
-                btnTonKho.Visible = true;
-            }
+                duocPhep = new[] { btnTonKho };
+
+            foreach (Button b in duocPhep) b.Visible = true;
         }
 
         private void SapXepLaiMenu()

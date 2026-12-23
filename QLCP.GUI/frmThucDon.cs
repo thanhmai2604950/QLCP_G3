@@ -19,9 +19,14 @@ namespace QLCP.GUI
         {
             InitializeComponent();
         }
+        private bool ChiTraCuu()
+        {
+            return PhanQuyen.LaVaiTro("Thu ngân") || PhanQuyen.LaVaiTro("Phục vụ");
+        }
 
         private void frmThucDon_Load(object sender, EventArgs e)
         {
+            btnTabLoaiSanPham.Visible = !ChiTraCuu();
             // Mặc định mở tab Sản phẩm giống ảnh mẫu
             btnTabSanPham.PerformClick();
         }
@@ -59,6 +64,7 @@ namespace QLCP.GUI
             formCon.Dock = DockStyle.Fill;
             pnlNoiDungTab.Controls.Add(formCon);
             formCon.Show();
+            if (ChiTraCuu()) PhanQuyen.AnNutThemSuaXoa(formCon);
 
             // Giống frmMain: gọi OnShown cho form con
             MethodInfo onShown = typeof(Form).GetMethod("OnShown", BindingFlags.Instance | BindingFlags.NonPublic);

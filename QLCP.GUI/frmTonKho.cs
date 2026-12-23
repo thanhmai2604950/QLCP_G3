@@ -29,7 +29,9 @@ namespace QLCP.GUI
             BoGocNut(btnTheNguyenVatLieu, 6);
             BoGocNut(btnTheNhapKho, 6);
             BoGocNut(btnTheXuatKho, 6);
-
+            bool quanLy = PhanQuyen.LaVaiTro("Quản lý");
+            btnTheNhapKho.Visible = !quanLy;
+            btnTheXuatKho.Visible = !quanLy;
             // Mặc định mở thẻ đầu tiên: Nguyên vật liệu
             btnTheNguyenVatLieu.PerformClick();
         }
@@ -65,6 +67,8 @@ namespace QLCP.GUI
             pnlNoiDungTonKho.Controls.Clear();
             pnlNoiDungTonKho.Controls.Add(formCon);
             formCon.Show();
+            if (formCon is frmNguyenVatLieu && PhanQuyen.LaVaiTro("Nhân Viên Kho"))
+                PhanQuyen.AnNutThemSuaXoa(formCon);
         }
 
         private void DanhDauTheDangChon(Button nutMoi)

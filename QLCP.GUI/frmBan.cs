@@ -70,6 +70,7 @@ namespace QLCP.GUI
             btnThem.Visible = quanLy;
             btnSua.Visible = quanLy;
             btnXoa.Visible = quanLy;
+            btnCapNhatTrangThai.Visible = !PhanQuyen.LaVaiTro("Quản lý");
         }
 
         // ========== Vẽ sơ đồ bàn ==========
