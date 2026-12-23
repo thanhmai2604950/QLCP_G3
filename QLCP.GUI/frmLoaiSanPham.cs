@@ -1,20 +1,42 @@
 ﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace QLCP.GUI
 {
     public partial class frmLoaiSanPham : Form
     {
+        private const int EM_SETCUEBANNER = 0x1501;
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
+
+        private readonly Color MauCam = Color.FromArgb(232, 106, 40);
+        private readonly Color MauChuPhu = Color.FromArgb(120, 88, 68);
+        private readonly Color MauVienBoLoc = Color.FromArgb(218, 178, 142);
+        private readonly Color MauVienO = Color.FromArgb(196, 186, 176);
+        private readonly Color MauNenKhoa = Color.FromArgb(245, 240, 235);
+
         private bool _dangChonDong = false;
 
         public frmLoaiSanPham()
         {
             InitializeComponent();
+            pnlThongTin.Resize += (s, e) => pnlThongTin.Invalidate();
+            pnlTimKiemBox.Resize += (s, e) => pnlTimKiemBox.Invalidate();
+            pnlMaLoai.Resize += (s, e) => pnlMaLoai.Invalidate();
+            pnlTenLoai.Resize += (s, e) => pnlTenLoai.Invalidate();
         }
 
         private void frmLoaiSanPham_Load(object sender, EventArgs e)
         {
+            SendMessage(txtTimKiem.Handle, EM_SETCUEBANNER, (IntPtr)1, "Nhập mã hoặc tên loại sản phẩm...");
+            SendMessage(txtMaLoai.Handle, EM_SETCUEBANNER, (IntPtr)1, "VD: CF, TE, SN...");
+            SendMessage(txtTenLoai.Handle, EM_SETCUEBANNER, (IntPtr)1, "Nhập tên loại sản phẩm");
+
             LoadDuLieu("");
             LamMoiForm();
         }
@@ -59,9 +81,15 @@ namespace QLCP.GUI
         {
             _dangChonDong = false;
             txtMaLoai.ReadOnly = false;
+            txtMaLoai.BackColor = Color.White;
+            pnlMaLoai.BackColor = Color.White;
+
             txtMaLoai.Clear();
             txtTenLoai.Clear();
             dgvLoaiSanPham.ClearSelection();
+
+            lblCheDo.Text = "Chế độ: Thêm loại sản phẩm mới";
+            lblCheDo.ForeColor = MauChuPhu;
             txtMaLoai.Focus();
         }
 
@@ -72,11 +100,24 @@ namespace QLCP.GUI
                 return;
 
             DataGridViewRow row = dgvLoaiSanPham.Rows[e.RowIndex];
-            txtMaLoai.Text = row.Cells["MaLoai"].Value != null ? row.Cells["MaLoai"].Value.ToString() : "";
-            txtTenLoai.Text = row.Cells["TenLoai"].Value != null ? row.Cells["TenLoai"].Value.ToString() : "";
+            string ma = row.Cells["MaLoai"].Value != null ? row.Cells["MaLoai"].Value.ToString() : "";
+            string ten = row.Cells["TenLoai"].Value != null ? row.Cells["TenLoai"].Value.ToString() : "";
+
+            txtMaLoai.Text = ma;
+            txtTenLoai.Text = ten;
 
             _dangChonDong = true;
-            txtMaLoai.ReadOnly = true; // Không cho sửa khóa chính MaLoai
+            txtMaLoai.ReadOnly = true;
+            txtMaLoai.BackColor = MauNenKhoa;
+            pnlMaLoai.BackColor = MauNenKhoa;
+
+            lblCheDo.Text = "Đang chọn: " + ma + "  (có thể Sửa hoặc Xóa)";
+            lblCheDo.ForeColor = MauCam;
+        }
+
+        private void btnNhapMoi_Click(object sender, EventArgs e)
+        {
+            LamMoiForm();
         }
 
         // 2. THÊM mới bằng InsertOnSubmit + SubmitChanges
@@ -84,7 +125,7 @@ namespace QLCP.GUI
         {
             if (_dangChonDong)
             {
-                MessageBox.Show("Hãy bấm \"Làm mới\" trước khi nhập loại sản phẩm mới.", "Thông báo",
+                MessageBox.Show("Hãy bấm \"Nhập mới\" trước khi nhập loại sản phẩm mới.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -260,12 +301,64 @@ namespace QLCP.GUI
             }
         }
 
+        private void txtTimKiem_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnTimKiem.PerformClick();
+            }
+        }
+
         // 6. LÀM MỚI
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             txtTimKiem.Clear();
             LoadDuLieu("");
             LamMoiForm();
+        }
+
+        // ==================== VẼ VIỀN & ICON ĐỒNG BỘ frmSanPham ====================
+
+        private void VeVienO_Paint(object sender, PaintEventArgs e)
+        {
+            Panel pnl = sender as Panel;
+            if (pnl == null) return;
+            using (Pen pen = new Pen(MauVienO, 1f))
+            {
+                e.Graphics.DrawRectangle(pen, 0, 0, pnl.Width - 1, pnl.Height - 1);
+            }
+        }
+
+        private void pnlKhung_Paint(object sender, PaintEventArgs e)
+        {
+            Panel pnl = sender as Panel;
+            if (pnl == null) return;
+            using (Pen pen = new Pen(MauVienBoLoc, 1f))
+            {
+                e.Graphics.DrawRectangle(pen, 0, 0, pnl.Width - 1, pnl.Height - 1);
+            }
+        }
+
+        private void btnLamMoi_Paint(object sender, PaintEventArgs e)
+        {
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            RectangleF rect = new RectangleF(14f, 10.5f, 12f, 12f);
+
+            using (Pen pen = new Pen(MauCam, 1.6f))
+            {
+                pen.StartCap = LineCap.Round;
+                pen.EndCap = LineCap.Round;
+                pen.LineJoin = LineJoin.Round;
+
+                e.Graphics.DrawArc(pen, rect, 35f, 290f);
+                e.Graphics.DrawLines(pen, new PointF[]
+                {
+                    new PointF(25.9f, 9.6f),
+                    new PointF(25.9f, 13.1f),
+                    new PointF(22.4f, 13.1f)
+                });
+            }
         }
     }
 }

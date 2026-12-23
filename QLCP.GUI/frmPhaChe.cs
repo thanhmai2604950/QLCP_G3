@@ -10,25 +10,27 @@ namespace QLCP.GUI
 {
     public partial class frmPhaChe : Form
     {
+        private class DonChoView
+        {
+            public string MaDonHang { get; set; }
+            public string TenBan { get; set; }
+            public string GioDat { get; set; }
+            public int SoMon { get; set; }
+        }
+
         private readonly BLLPhaChe bus = new BLLPhaChe();
         private readonly Timer tmrLamMoi = new Timer { Interval = 5000 };
-        private readonly Label lblTrong = new Label
-        {
-            Text = "Hiện không có món chờ pha chế",
-            Dock = DockStyle.Bottom,
-            Height = 36,
-            TextAlign = ContentAlignment.MiddleCenter,
-            Visible = false
-        };
+        private List<DTOMonPhaChe> dsMonTatCa = new List<DTOMonPhaChe>();
 
         public frmPhaChe()
         {
             InitializeComponent();
-            pnlMain.Controls.Add(lblTrong);
             KeyPreview = true;
 
-            dgvPhaChe.CellContentClick += dgvPhaChe_CellContentClick;
-            dgvPhaChe.CellFormatting += dgvPhaChe_CellFormatting;
+            dgvDonCho.SelectionChanged += dgvDonCho_SelectionChanged;
+            dgvChiTiet.SelectionChanged += dgvChiTiet_SelectionChanged;
+            dgvChiTiet.CellFormatting += dgvChiTiet_CellFormatting;
+
             tmrLamMoi.Tick += (s, e) => TaiDanhSach();
             Shown += (s, e) => TaiDanhSach();
             FormClosed += (s, e) => tmrLamMoi.Dispose();
@@ -40,59 +42,152 @@ namespace QLCP.GUI
             tmrLamMoi.Stop();
             try
             {
-                List<DTOMonPhaChe> ds = bus.LayDanhSachCho();
+                string maDonDangChon = LayMaDonDangChon();
+                string maChiTietDangChon = LayMonDangChon()?.MaChiTiet;
 
-                // Giữ dòng đang chọn và vị trí cuộn sau khi làm mới
-                var dangChon = dgvPhaChe.CurrentRow == null
-                    ? null : dgvPhaChe.CurrentRow.DataBoundItem as DTOMonPhaChe;
-                int dongDau = dgvPhaChe.FirstDisplayedScrollingRowIndex;
+                dsMonTatCa = bus.LayDanhSachCho() ?? new List<DTOMonPhaChe>();
 
-                dgvPhaChe.DataSource = ds;
-                lblTrong.Visible = ds.Count == 0;
+                var dsDon = dsMonTatCa
+                    .GroupBy(m => m.MaDonHang)
+                    .Select(g => new DonChoView
+                    {
+                        MaDonHang = g.Key,
+                        TenBan = "-",   // Có thể map từ DTO nếu BLL trả về tên bàn
+                        GioDat = "-",   // Có thể map từ DTO nếu BLL trả về giờ đặt
+                        SoMon = g.Sum(x => x.SoLuong)
+                    })
+                    .ToList();
 
-                if (dangChon != null)
+                dgvDonCho.DataSource = dsDon;
+
+                if (dsDon.Count == 0)
                 {
-                    var dong = dgvPhaChe.Rows.Cast<DataGridViewRow>().FirstOrDefault(
-                        r => ((DTOMonPhaChe)r.DataBoundItem).MaChiTiet == dangChon.MaChiTiet);
-                    if (dong != null) dgvPhaChe.CurrentCell = dong.Cells[colMaDonHang.Index];
+                    dgvChiTiet.DataSource = new List<DTOMonPhaChe>();
+                    lblThongBao.Text = "Hiện không có đơn chờ pha chế.";
+                    CapNhatTrangThaiNut();
+                    tmrLamMoi.Start();
+                    return;
                 }
-                if (dongDau >= 0 && dongDau < dgvPhaChe.RowCount)
-                    dgvPhaChe.FirstDisplayedScrollingRowIndex = dongDau;
 
+                // Khôi phục đơn đang chọn
+                var dongDon = dgvDonCho.Rows.Cast<DataGridViewRow>().FirstOrDefault(
+                    r => ((DonChoView)r.DataBoundItem).MaDonHang == maDonDangChon);
+                if (dongDon != null)
+                {
+                    dgvDonCho.CurrentCell = dongDon.Cells[colDhMaDon.Index];
+                }
+                else
+                {
+                    dgvDonCho.CurrentCell = dgvDonCho.Rows[0].Cells[colDhMaDon.Index];
+                }
+
+                HienThiChiTietTheoDon(LayMaDonDangChon(), maChiTietDangChon);
+                lblThongBao.Text = "";
                 tmrLamMoi.Start();
             }
             catch (Exception ex)
             {
-                // Dừng tự làm mới để không hiện lỗi liên tục; nhấn F5 để thử lại
+                lblThongBao.Text = "Không tải được danh sách. Nhấn F5 để thử lại.";
                 MessageBox.Show(ex.Message + "\n\nNhấn F5 để thử lại.", "Không tải được danh sách",
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // Làm mờ nút không hợp lệ với trạng thái hiện tại
-        private void dgvPhaChe_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        private void dgvDonCho_SelectionChanged(object sender, EventArgs e)
         {
-            if (e.RowIndex < 0) return;
-            var mon = dgvPhaChe.Rows[e.RowIndex].DataBoundItem as DTOMonPhaChe;
-            if (mon == null) return;
-
-            bool lamMo =
-                (e.ColumnIndex == colBatDauPha.Index && mon.TrangThai != BLLPhaChe.ChoPha) ||
-                (e.ColumnIndex == colHoanThanh.Index && mon.TrangThai != BLLPhaChe.DangPha);
-
-            if (lamMo)
-                e.CellStyle.ForeColor = e.CellStyle.SelectionForeColor = Color.Silver;
+            HienThiChiTietTheoDon(LayMaDonDangChon(), null);
         }
 
-        private void dgvPhaChe_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void HienThiChiTietTheoDon(string maDonHang, string maChiTietGiuLai)
         {
-            if (e.RowIndex < 0) return;
-            var mon = dgvPhaChe.Rows[e.RowIndex].DataBoundItem as DTOMonPhaChe;
+            if (string.IsNullOrEmpty(maDonHang))
+            {
+                dgvChiTiet.DataSource = new List<DTOMonPhaChe>();
+                CapNhatTrangThaiNut();
+                return;
+            }
+
+            var chiTiet = dsMonTatCa
+                .Where(m => m.MaDonHang == maDonHang)
+                .ToList();
+
+            dgvChiTiet.DataSource = chiTiet;
+
+            if (!string.IsNullOrEmpty(maChiTietGiuLai) && chiTiet.Count > 0)
+            {
+                var dongCt = dgvChiTiet.Rows.Cast<DataGridViewRow>().FirstOrDefault(
+                    r => ((DTOMonPhaChe)r.DataBoundItem).MaChiTiet == maChiTietGiuLai);
+                if (dongCt != null)
+                    dgvChiTiet.CurrentCell = dongCt.Cells[colCtTenSanPham.Index];
+            }
+
+            CapNhatTrangThaiNut();
+        }
+
+        private void dgvChiTiet_SelectionChanged(object sender, EventArgs e)
+        {
+            CapNhatTrangThaiNut();
+        }
+
+        private void dgvChiTiet_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colCtTrangThai.Index) return;
+            var mon = dgvChiTiet.Rows[e.RowIndex].DataBoundItem as DTOMonPhaChe;
             if (mon == null) return;
 
-            bool batDau = e.ColumnIndex == colBatDauPha.Index && mon.TrangThai == BLLPhaChe.ChoPha;
-            bool xong = e.ColumnIndex == colHoanThanh.Index && mon.TrangThai == BLLPhaChe.DangPha;
-            if (!batDau && !xong) return;
+            if (mon.TrangThai == BLLPhaChe.DangPha)
+                e.CellStyle.ForeColor = Color.FromArgb(232, 105, 47); // Cam đang pha
+            else if (mon.TrangThai == BLLPhaChe.ChoPha)
+                e.CellStyle.ForeColor = Color.FromArgb(43, 26, 18);   // Chữ chính
+            else
+                e.CellStyle.ForeColor = Color.FromArgb(46, 125, 50);  // Xanh lá hoàn thành
+        }
+
+        private void CapNhatTrangThaiNut()
+        {
+            var mon = LayMonDangChon();
+            btnBatDauPha.Enabled = (mon != null && mon.TrangThai == BLLPhaChe.ChoPha);
+            btnHoanThanh.Enabled = (mon != null && mon.TrangThai == BLLPhaChe.DangPha);
+        }
+
+        private string LayMaDonDangChon()
+        {
+            if (dgvDonCho.CurrentRow == null) return null;
+            var don = dgvDonCho.CurrentRow.DataBoundItem as DonChoView;
+            return don?.MaDonHang;
+        }
+
+        private DTOMonPhaChe LayMonDangChon()
+        {
+            if (dgvChiTiet.CurrentRow == null) return null;
+            return dgvChiTiet.CurrentRow.DataBoundItem as DTOMonPhaChe;
+        }
+
+        private void btnBatDauPha_Click(object sender, EventArgs e)
+        {
+            XuLyCapNhatTrangThai(batDau: true);
+        }
+
+        private void btnHoanThanh_Click(object sender, EventArgs e)
+        {
+            XuLyCapNhatTrangThai(batDau: false);
+        }
+
+        private void XuLyCapNhatTrangThai(bool batDau)
+        {
+            var mon = LayMonDangChon();
+            if (mon == null)
+            {
+                MessageBox.Show("Vui lòng chọn một dòng để thực hiện thao tác.", "Cảnh báo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            bool hopLe = batDau
+                ? mon.TrangThai == BLLPhaChe.ChoPha
+                : mon.TrangThai == BLLPhaChe.DangPha;
+
+            if (!hopLe) return;
 
             tmrLamMoi.Stop();
             string hanhDong = batDau ? "Bắt đầu pha" : "Hoàn thành";
@@ -102,11 +197,24 @@ namespace QLCP.GUI
                 try
                 {
                     bool ok = batDau ? bus.BatDauPha(mon.MaChiTiet) : bus.HoanThanh(mon.MaChiTiet);
-                    MessageBox.Show(ok ? "Cập nhật trạng thái thành công."
-                                       : "Món này đã được thay đổi ở máy khác.", "Thông báo");
+                    if (ok)
+                    {
+                        lblThongBao.Text = batDau
+                            ? "Đã bắt đầu pha '" + mon.TenSanPham + "'."
+                            : "Đã hoàn thành '" + mon.TenSanPham + "'.";
+                        MessageBox.Show("Cập nhật trạng thái thành công.", "Thông báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        lblThongBao.Text = "Món này đã được thay đổi ở máy khác.";
+                        MessageBox.Show("Món này đã được thay đổi ở máy khác.", "Thông báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
                 }
                 catch (Exception ex)
                 {
+                    lblThongBao.Text = "Không cập nhật được trạng thái món.";
                     MessageBox.Show(ex.Message, "Không cập nhật được",
                                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }

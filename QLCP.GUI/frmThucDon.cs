@@ -7,9 +7,10 @@ namespace QLCP.GUI
 {
     public partial class frmThucDon : Form
     {
-        private readonly Color MauTabThuong = Color.White;
-        private readonly Color MauChuThuong = Color.FromArgb(74, 49, 33);
-        private readonly Color MauTabChon = Color.FromArgb(232, 111, 51);
+        private readonly Color MauTabChon = Color.White;
+        private readonly Color MauTabChuaChon = Color.FromArgb(243, 228, 214); // #F3E4D6
+        private readonly Color MauChuChinh = Color.FromArgb(43, 26, 18);      // #2B1A12
+        private readonly Color MauVienTab = Color.FromArgb(224, 203, 184);    // #E0CBB8
 
         private Form formDangMo = null;
         private Button tabDangChon = null;
@@ -21,23 +22,26 @@ namespace QLCP.GUI
 
         private void frmThucDon_Load(object sender, EventArgs e)
         {
-            btnTabLoaiSanPham.PerformClick();
-        }
-
-        private void btnTabLoaiSanPham_Click(object sender, EventArgs e)
-        {
-            if (tabDangChon != btnTabLoaiSanPham) MoTab(new frmLoaiSanPham(), btnTabLoaiSanPham);
+            // Mặc định mở tab Sản phẩm giống ảnh mẫu
+            btnTabSanPham.PerformClick();
         }
 
         private void btnTabSanPham_Click(object sender, EventArgs e)
         {
-            if (tabDangChon != btnTabSanPham) MoTab(new frmSanPham(), btnTabSanPham);
+            if (tabDangChon != btnTabSanPham)
+                MoTab(new frmSanPham(), btnTabSanPham);
+        }
+
+        private void btnTabLoaiSanPham_Click(object sender, EventArgs e)
+        {
+            if (tabDangChon != btnTabLoaiSanPham)
+                MoTab(new frmLoaiSanPham(), btnTabLoaiSanPham);
         }
 
         private void MoTab(Form formCon, Button tab)
         {
-            ToMauTab(btnTabLoaiSanPham, tab == btnTabLoaiSanPham);
-            ToMauTab(btnTabSanPham, tab == btnTabSanPham);
+            ToMauTab(btnTabSanPham, pnlTabSanPhamIndicator, tab == btnTabSanPham);
+            ToMauTab(btnTabLoaiSanPham, pnlTabLoaiIndicator, tab == btnTabLoaiSanPham);
             tabDangChon = tab;
 
             // Tạo lại form mỗi lần chuyển tab để dữ liệu luôn mới
@@ -70,11 +74,21 @@ namespace QLCP.GUI
             }
         }
 
-        private void ToMauTab(Button tab, bool dangChon)
+        private void ToMauTab(Button tab, Panel indicator, bool dangChon)
         {
-            tab.BackColor = dangChon ? MauTabChon : MauTabThuong;
-            tab.ForeColor = dangChon ? Color.White : MauChuThuong;
-            tab.FlatAppearance.MouseOverBackColor = dangChon ? MauTabChon : Color.FromArgb(252, 237, 224);
+            tab.BackColor = dangChon ? MauTabChon : MauTabChuaChon;
+            tab.ForeColor = MauChuChinh;
+            tab.Font = new Font("Segoe UI", 9.75F, dangChon ? FontStyle.Bold : FontStyle.Regular);
+            tab.FlatAppearance.BorderColor = MauVienTab;
+            tab.FlatAppearance.MouseOverBackColor = dangChon ? MauTabChon : Color.FromArgb(253, 235, 221);
+            tab.FlatAppearance.MouseDownBackColor = MauTabChon;
+
+            // Hiện thanh viền cam 3px phía trên cho tab đang chọn
+            indicator.Visible = dangChon;
+            if (dangChon)
+            {
+                indicator.BringToFront();
+            }
         }
     }
 }

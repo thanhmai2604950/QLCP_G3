@@ -66,7 +66,6 @@ namespace QLCP.GUI
             SendMessage(txtDonGia.Handle, EM_SETCUEBANNER, (IntPtr)1, "VD: 35000");
             SendMessage(txtMoTa.Handle, EM_SETCUEBANNER, (IntPtr)1, "Có thể để trống");
 
-            CauHinhLuoi();
             TaiDuLieuTuSQL(false);
             DatLaiFormNhap();
             dangTaiXong = true;
@@ -74,9 +73,28 @@ namespace QLCP.GUI
 
         private void CauHinhLuoi()
         {
-            colDonGia.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colDonGia.DefaultCellStyle.Format = "N0";
-            colDonGia.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            if (dgvSanPham.Columns["MaSanPham"] != null)
+                dgvSanPham.Columns["MaSanPham"].HeaderText = "Mã sản phẩm";
+
+            if (dgvSanPham.Columns["TenSanPham"] != null)
+                dgvSanPham.Columns["TenSanPham"].HeaderText = "Tên sản phẩm";
+
+            if (dgvSanPham.Columns["DonGia"] != null)
+            {
+                dgvSanPham.Columns["DonGia"].HeaderText = "Đơn giá";
+                dgvSanPham.Columns["DonGia"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvSanPham.Columns["DonGia"].DefaultCellStyle.Format = "N0";
+                dgvSanPham.Columns["DonGia"].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
+
+            if (dgvSanPham.Columns["MoTa"] != null)
+                dgvSanPham.Columns["MoTa"].HeaderText = "Mô tả";
+
+            if (dgvSanPham.Columns["TrangThai"] != null)
+                dgvSanPham.Columns["TrangThai"].HeaderText = "Trạng thái";
+
+            if (dgvSanPham.Columns["MaLoai"] != null)
+                dgvSanPham.Columns["MaLoai"].HeaderText = "Mã loại";
         }
 
         // ==================== 1. TẢI DỮ LIỆU TỪ SQL ====================
@@ -189,6 +207,7 @@ namespace QLCP.GUI
             }
 
             dgvSanPham.DataSource = dt;
+            CauHinhLuoi();
             dgvSanPham.ClearSelection();
         }
 
@@ -263,11 +282,11 @@ namespace QLCP.GUI
         {
             foreach (DataGridViewRow row in dgvSanPham.Rows)
             {
-                string ma = row.Cells["colMaSanPham"].Value?.ToString().Trim() ?? "";
+                string ma = row.Cells["MaSanPham"].Value?.ToString().Trim() ?? "";
                 if (string.Equals(ma, maSanPham, StringComparison.OrdinalIgnoreCase))
                 {
                     dgvSanPham.ClearSelection();
-                    dgvSanPham.CurrentCell = row.Cells["colMaSanPham"];
+                    dgvSanPham.CurrentCell = row.Cells["MaSanPham"];
                     row.Selected = true;
 
                     DTOSanPham sp = TimTheoMaTrongDanhSach(ma);
@@ -417,7 +436,7 @@ namespace QLCP.GUI
         private void dgvSanPham_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            string ma = dgvSanPham.Rows[e.RowIndex].Cells["colMaSanPham"].Value?.ToString() ?? "";
+            string ma = dgvSanPham.Rows[e.RowIndex].Cells["MaSanPham"].Value?.ToString() ?? "";
             DTOSanPham sp = TimTheoMaTrongDanhSach(ma);
             if (sp != null)
             {

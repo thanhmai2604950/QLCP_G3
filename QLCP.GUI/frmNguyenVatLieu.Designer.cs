@@ -19,7 +19,6 @@
         {
             this.pnlTieuDe = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.pnlKeTieuDe = new System.Windows.Forms.Panel();
 
             this.pnlTimKiem = new System.Windows.Forms.Panel();
             this.tlpTimKiem = new System.Windows.Forms.TableLayoutPanel();
@@ -62,39 +61,33 @@
             this.flpNut.SuspendLayout();
             this.SuspendLayout();
 
-            // ==================== DẢI TIÊU ĐỀ ====================
+            // ==================== DẢI TIÊU ĐỀ (cao 72px, nền #FDEBDD) ====================
             this.pnlTieuDe.BackColor = System.Drawing.Color.FromArgb(253, 235, 221);
             this.pnlTieuDe.Controls.Add(this.lblTieuDe);
-            this.pnlTieuDe.Controls.Add(this.pnlKeTieuDe);
             this.pnlTieuDe.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTieuDe.Name = "pnlTieuDe";
-            this.pnlTieuDe.Size = new System.Drawing.Size(1020, 50);
+            this.pnlTieuDe.Size = new System.Drawing.Size(1080, 72);
 
             this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Text = "QUẢN LÝ NGUYÊN VẬT LIỆU";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            this.pnlKeTieuDe.BackColor = System.Drawing.Color.FromArgb(224, 203, 184);
-            this.pnlKeTieuDe.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlKeTieuDe.Name = "pnlKeTieuDe";
-            this.pnlKeTieuDe.Size = new System.Drawing.Size(1020, 1);
-
-            // ==================== THANH TÌM KIẾM ====================
+            // ==================== THANH TÌM KIẾM (nền #FFF7F0, padding 24px) ====================
             this.pnlTimKiem.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.pnlTimKiem.Controls.Add(this.tlpTimKiem);
             this.pnlTimKiem.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTimKiem.Name = "pnlTimKiem";
-            this.pnlTimKiem.Padding = new System.Windows.Forms.Padding(20, 10, 20, 8);
-            this.pnlTimKiem.Size = new System.Drawing.Size(1020, 56);
+            this.pnlTimKiem.Padding = new System.Windows.Forms.Padding(24, 12, 24, 12);
+            this.pnlTimKiem.Size = new System.Drawing.Size(1080, 60);
 
             this.tlpTimKiem.ColumnCount = 4;
-            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 92F));
+            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
             this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 114F));
-            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 122F));
+            this.tlpTimKiem.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.tlpTimKiem.Controls.Add(this.lblTimKiem, 0, 0);
             this.tlpTimKiem.Controls.Add(this.txtTimKiem, 1, 0);
             this.tlpTimKiem.Controls.Add(this.btnTim, 2, 0);
@@ -105,7 +98,7 @@
             this.tlpTimKiem.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 
             this.lblTimKiem.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTimKiem.ForeColor = System.Drawing.Color.FromArgb(139, 46, 31);
             this.lblTimKiem.Name = "lblTimKiem";
             this.lblTimKiem.Text = "Tìm kiếm:";
@@ -114,28 +107,28 @@
             this.txtTimKiem.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.txtTimKiem.BackColor = System.Drawing.Color.White;
             this.txtTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.txtTimKiem.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
-            this.txtTimKiem.Margin = new System.Windows.Forms.Padding(0, 3, 12, 3);
+            this.txtTimKiem.Margin = new System.Windows.Forms.Padding(0, 4, 12, 4);
             this.txtTimKiem.Name = "txtTimKiem";
             this.txtTimKiem.TabIndex = 0;
 
             TaoNutChinh(this.btnTim, "btnTim", "Tìm kiếm", 1);
             this.btnTim.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnTim.Margin = new System.Windows.Forms.Padding(0, 1, 8, 1);
+            this.btnTim.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnTim.Click += new System.EventHandler(this.btnTim_Click);
 
             TaoNutPhu(this.btnLamMoi, "btnLamMoi", "Làm mới", 2);
             this.btnLamMoi.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
+            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(0);
             this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
 
-            // ==================== BẢNG DANH SÁCH (GIÃN ĐẦY MÀN HÌNH) ====================
+            // ==================== BẢNG DANH SÁCH (Mẫu A) ====================
             this.pnlLuoi.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
             this.pnlLuoi.Controls.Add(this.dgvNguyenVatLieu);
             this.pnlLuoi.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlLuoi.Name = "pnlLuoi";
-            this.pnlLuoi.Padding = new System.Windows.Forms.Padding(20, 4, 20, 10);
+            this.pnlLuoi.Padding = new System.Windows.Forms.Padding(24, 0, 24, 12);
 
             CauHinhLuoi(this.dgvNguyenVatLieu, "dgvNguyenVatLieu", 3);
             this.dgvNguyenVatLieu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNguyenVatLieu_CellClick);
@@ -145,8 +138,8 @@
             this.pnlNhapLieu.Controls.Add(this.grpThongTin);
             this.pnlNhapLieu.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlNhapLieu.Name = "pnlNhapLieu";
-            this.pnlNhapLieu.Padding = new System.Windows.Forms.Padding(20, 2, 20, 16);
-            this.pnlNhapLieu.Size = new System.Drawing.Size(1020, 186);
+            this.pnlNhapLieu.Padding = new System.Windows.Forms.Padding(24, 0, 24, 24);
+            this.pnlNhapLieu.Size = new System.Drawing.Size(1080, 192);
 
             this.grpThongTin.BackColor = System.Drawing.Color.White;
             this.grpThongTin.Controls.Add(this.tlpNhapLieu);
@@ -155,14 +148,14 @@
             this.grpThongTin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.grpThongTin.ForeColor = System.Drawing.Color.FromArgb(59, 36, 24);
             this.grpThongTin.Name = "grpThongTin";
-            this.grpThongTin.Padding = new System.Windows.Forms.Padding(12, 8, 12, 8);
+            this.grpThongTin.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
             this.grpThongTin.Text = "Thông tin nguyên vật liệu";
 
             // Lưới nhập liệu 2 hàng x 4 cột tự co giãn
             this.tlpNhapLieu.ColumnCount = 4;
             this.tlpNhapLieu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 118F));
             this.tlpNhapLieu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpNhapLieu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 152F));
+            this.tlpNhapLieu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 160F));
             this.tlpNhapLieu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpNhapLieu.Controls.Add(this.lblMaNVL, 0, 0);
             this.tlpNhapLieu.Controls.Add(this.txtMaNVL, 1, 0);
@@ -184,7 +177,7 @@
 
             TaoNhan(this.lblTenNVL, "lblTenNVL", "Tên nguyên vật liệu:");
             TaoONhap(this.txtTenNVL, "txtTenNVL", 5, false);
-            this.txtTenNVL.Margin = new System.Windows.Forms.Padding(0, 4, 4, 4);
+            this.txtTenNVL.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
 
             TaoNhan(this.lblDonViTinh, "lblDonViTinh", "Đơn vị tính:");
             TaoONhap(this.txtDonViTinh, "txtDonViTinh", 6, false);
@@ -195,9 +188,9 @@
             this.nudSoLuongTon.BackColor = System.Drawing.Color.White;
             this.nudSoLuongTon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.nudSoLuongTon.DecimalPlaces = 2;
-            this.nudSoLuongTon.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.nudSoLuongTon.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.nudSoLuongTon.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
-            this.nudSoLuongTon.Margin = new System.Windows.Forms.Padding(0, 4, 4, 4);
+            this.nudSoLuongTon.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.nudSoLuongTon.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             this.nudSoLuongTon.Name = "nudSoLuongTon";
             this.nudSoLuongTon.TabIndex = 7;
@@ -208,8 +201,8 @@
             this.pnlNutThaoTac.Controls.Add(this.flpNut);
             this.pnlNutThaoTac.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlNutThaoTac.Name = "pnlNutThaoTac";
-            this.pnlNutThaoTac.Padding = new System.Windows.Forms.Padding(0, 6, 4, 0);
-            this.pnlNutThaoTac.Size = new System.Drawing.Size(956, 44);
+            this.pnlNutThaoTac.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.pnlNutThaoTac.Size = new System.Drawing.Size(1000, 46);
 
             this.flpNut.AutoSize = true;
             this.flpNut.Controls.Add(this.btnThem);
@@ -221,31 +214,33 @@
             this.flpNut.WrapContents = false;
 
             TaoNutChinh(this.btnThem, "btnThem", "Thêm mới", 8);
-            this.btnThem.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
-            this.btnThem.Size = new System.Drawing.Size(116, 34);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.btnThem.Size = new System.Drawing.Size(116, 36);
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
 
             TaoNutPhu(this.btnSua, "btnSua", "Cập nhật", 9);
-            this.btnSua.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
-            this.btnSua.Size = new System.Drawing.Size(110, 34);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.btnSua.Size = new System.Drawing.Size(110, 36);
             this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
 
             TaoNutXoa(this.btnXoa, "btnXoa", "Xóa", 10);
             this.btnXoa.Margin = new System.Windows.Forms.Padding(0);
-            this.btnXoa.Size = new System.Drawing.Size(96, 34);
+            this.btnXoa.Size = new System.Drawing.Size(110, 36);
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
 
-            // ==================== FORM CHÍNH ====================
+            // ==================== FORM CHÍNH (1080 x 688) ====================
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
-            this.ClientSize = new System.Drawing.Size(1020, 646);
+            this.ClientSize = new System.Drawing.Size(1080, 688);
             this.Controls.Add(this.pnlLuoi);
             this.Controls.Add(this.pnlNhapLieu);
             this.Controls.Add(this.pnlTimKiem);
             this.Controls.Add(this.pnlTieuDe);
-            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
             this.Name = "frmNguyenVatLieu";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý nguyên vật liệu";
             this.Load += new System.EventHandler(this.frmNguyenVatLieu_Load);
 
@@ -270,17 +265,17 @@
         {
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
             headerStyle.BackColor = System.Drawing.Color.FromArgb(107, 62, 38);
-            headerStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            headerStyle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             headerStyle.ForeColor = System.Drawing.Color.White;
-            headerStyle.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            headerStyle.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
             headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(107, 62, 38);
             headerStyle.SelectionForeColor = System.Drawing.Color.White;
 
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             cellStyle.BackColor = System.Drawing.Color.White;
-            cellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            cellStyle.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             cellStyle.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
-            cellStyle.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            cellStyle.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
             cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(249, 201, 165);
             cellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
 
@@ -310,7 +305,8 @@
             dgv.Name = name;
             dgv.ReadOnly = true;
             dgv.RowHeadersVisible = false;
-            dgv.RowTemplate.Height = 30;
+            dgv.RowTemplate.Height = 28;
+            dgv.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             dgv.TabIndex = tabIndex;
         }
@@ -318,7 +314,7 @@
         private void TaoNhan(System.Windows.Forms.Label lbl, string name, string text)
         {
             lbl.Dock = System.Windows.Forms.DockStyle.Fill;
-            lbl.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            lbl.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             lbl.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
             lbl.Name = name;
             lbl.Text = text;
@@ -328,9 +324,9 @@
         private void TaoONhap(System.Windows.Forms.TextBox txt, string name, int tabIndex, bool chiDoc)
         {
             txt.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            txt.BackColor = chiDoc ? System.Drawing.Color.FromArgb(242, 236, 230) : System.Drawing.Color.White;
+            txt.BackColor = chiDoc ? System.Drawing.Color.FromArgb(240, 240, 240) : System.Drawing.Color.White;
             txt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            txt.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            txt.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             txt.ForeColor = System.Drawing.Color.FromArgb(43, 26, 18);
             txt.Name = name;
             txt.ReadOnly = chiDoc;
@@ -341,11 +337,12 @@
         {
             btn.BackColor = System.Drawing.Color.FromArgb(232, 105, 47);
             btn.Cursor = System.Windows.Forms.Cursors.Hand;
-            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(232, 105, 47);
+            btn.FlatAppearance.BorderSize = 1;
             btn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(184, 74, 24);
             btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(210, 88, 31);
             btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btn.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             btn.ForeColor = System.Drawing.Color.White;
             btn.Name = name;
             btn.TabIndex = tabIndex;
@@ -359,9 +356,10 @@
             btn.Cursor = System.Windows.Forms.Cursors.Hand;
             btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(232, 105, 47);
             btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 243, 232);
+            btn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(249, 201, 165);
+            btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(253, 235, 221);
             btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btn.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             btn.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
             btn.Name = name;
             btn.TabIndex = tabIndex;
@@ -375,9 +373,10 @@
             btn.Cursor = System.Windows.Forms.Cursors.Hand;
             btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(198, 40, 40);
             btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(253, 236, 236);
+            btn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(255, 224, 224);
+            btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 240, 240);
             btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btn.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             btn.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
             btn.Name = name;
             btn.TabIndex = tabIndex;
@@ -389,7 +388,6 @@
 
         private System.Windows.Forms.Panel pnlTieuDe;
         private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.Panel pnlKeTieuDe;
         private System.Windows.Forms.Panel pnlTimKiem;
         private System.Windows.Forms.TableLayoutPanel tlpTimKiem;
         private System.Windows.Forms.Label lblTimKiem;

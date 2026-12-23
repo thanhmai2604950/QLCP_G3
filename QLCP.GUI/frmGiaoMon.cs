@@ -10,26 +10,26 @@ namespace QLCP.GUI
 {
     public partial class frmGiaoMon : Form
     {
+        private class DonGiaoView
+        {
+            public string MaDonHang { get; set; }
+            public string TenBan { get; set; }
+            public int SoMon { get; set; }
+        }
+
         private readonly BLLGiaoMon bus = new BLLGiaoMon();
         private readonly Timer tmrLamMoi = new Timer { Interval = 5000 };
-        private readonly Label lblTrong = new Label
-        {
-            Dock = DockStyle.Bottom,
-            Height = 36,
-            TextAlign = ContentAlignment.MiddleCenter,
-            Visible = false
-        };
+        private List<DTOMonGiao> dsMonTatCa = new List<DTOMonGiao>();
 
         public frmGiaoMon()
         {
             InitializeComponent();
-            pnlMain.Controls.Add(lblTrong);
             KeyPreview = true;
-            if (cboHienThi.Items.Count > 0) cboHienThi.SelectedIndex = 0;
-            colSoLuong.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-            cboHienThi.SelectedIndexChanged += (s, e) => TaiDanhSach();
-            dgvGiaoMon.CellContentClick += dgvGiaoMon_CellContentClick;
-            dgvGiaoMon.CellFormatting += dgvGiaoMon_CellFormatting;
+
+            dgvDonGiao.SelectionChanged += dgvDonGiao_SelectionChanged;
+            dgvChiTiet.SelectionChanged += dgvChiTiet_SelectionChanged;
+            dgvChiTiet.CellFormatting += dgvChiTiet_CellFormatting;
+
             tmrLamMoi.Tick += (s, e) => TaiDanhSach();
             Shown += (s, e) => TaiDanhSach();
             FormClosed += (s, e) => tmrLamMoi.Dispose();
@@ -41,51 +41,137 @@ namespace QLCP.GUI
             tmrLamMoi.Stop();
             try
             {
-                List<DTOMonGiao> ds = bus.LayDanhSach(cboHienThi.Text);
+                string maDonDangChon = LayMaDonDangChon();
+                string maChiTietDangChon = LayMonDangChon()?.MaChiTiet;
 
-                // Giữ dòng đang chọn và vị trí cuộn sau khi làm mới
-                var dangChon = dgvGiaoMon.CurrentRow == null
-                    ? null : dgvGiaoMon.CurrentRow.DataBoundItem as DTOMonGiao;
-                int dongDau = dgvGiaoMon.FirstDisplayedScrollingRowIndex;
+                // Chỉ tải danh sách chờ giao
+                dsMonTatCa = (bus.LayDanhSach("Chờ giao") ?? new List<DTOMonGiao>())
+                    .Where(m => m.TrangThai == BLLGiaoMon.ChoGiao)
+                    .ToList();
 
-                dgvGiaoMon.DataSource = ds;
+                var dsDon = dsMonTatCa
+                    .GroupBy(m => m.MaDonHang)
+                    .Select(g => new DonGiaoView
+                    {
+                        MaDonHang = g.Key,
+                        TenBan = g.FirstOrDefault()?.TenBan ?? "-",
+                        SoMon = g.Sum(x => x.SoLuong)
+                    })
+                    .ToList();
 
-                lblTrong.Text = cboHienThi.Text == "Chờ giao"
-                    ? "Hiện không có món chờ giao" : "Không có món nào";
-                lblTrong.Visible = ds.Count == 0;
+                dgvDonGiao.DataSource = dsDon;
 
-                if (dangChon != null)
+                if (dsDon.Count == 0)
                 {
-                    var dong = dgvGiaoMon.Rows.Cast<DataGridViewRow>().FirstOrDefault(
-                        r => ((DTOMonGiao)r.DataBoundItem).MaChiTiet == dangChon.MaChiTiet);
-                    if (dong != null) dgvGiaoMon.CurrentCell = dong.Cells[colMaDonHang.Index];
+                    dgvChiTiet.DataSource = new List<DTOMonGiao>();
+                    lblThongBao.Text = "Hiện không có món chờ giao.";
+                    CapNhatTrangThaiNut();
+                    tmrLamMoi.Start();
+                    return;
                 }
-                if (dongDau >= 0 && dongDau < dgvGiaoMon.RowCount)
-                    dgvGiaoMon.FirstDisplayedScrollingRowIndex = dongDau;
 
+                // Khôi phục đơn đang chọn
+                var dongDon = dgvDonGiao.Rows.Cast<DataGridViewRow>().FirstOrDefault(
+                    r => ((DonGiaoView)r.DataBoundItem).MaDonHang == maDonDangChon);
+                if (dongDon != null)
+                {
+                    dgvDonGiao.CurrentCell = dongDon.Cells[colDhMaDon.Index];
+                }
+                else
+                {
+                    dgvDonGiao.CurrentCell = dgvDonGiao.Rows[0].Cells[colDhMaDon.Index];
+                }
+
+                HienThiChiTietTheoDon(LayMaDonDangChon(), maChiTietDangChon);
+                lblThongBao.Text = "";
                 tmrLamMoi.Start();
             }
             catch (Exception ex)
             {
+                lblThongBao.Text = "Không tải được danh sách. Nhấn F5 để thử lại.";
                 MessageBox.Show(ex.Message + "\n\nNhấn F5 để thử lại.", "Không tải được danh sách",
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // Làm mờ nút với món chưa pha xong hoặc đã giao
-        private void dgvGiaoMon_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        private void dgvDonGiao_SelectionChanged(object sender, EventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colDaGiao.Index) return;
-            var mon = dgvGiaoMon.Rows[e.RowIndex].DataBoundItem as DTOMonGiao;
-            if (mon != null && mon.TrangThai != BLLGiaoMon.ChoGiao)
-                e.CellStyle.ForeColor = e.CellStyle.SelectionForeColor = Color.Silver;
+            HienThiChiTietTheoDon(LayMaDonDangChon(), null);
         }
 
-        private void dgvGiaoMon_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void HienThiChiTietTheoDon(string maDonHang, string maChiTietGiuLai)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colDaGiao.Index) return;
-            var mon = dgvGiaoMon.Rows[e.RowIndex].DataBoundItem as DTOMonGiao;
-            if (mon == null || mon.TrangThai != BLLGiaoMon.ChoGiao) return;
+            if (string.IsNullOrEmpty(maDonHang))
+            {
+                dgvChiTiet.DataSource = new List<DTOMonGiao>();
+                CapNhatTrangThaiNut();
+                return;
+            }
+
+            var chiTiet = dsMonTatCa
+                .Where(m => m.MaDonHang == maDonHang)
+                .ToList();
+
+            dgvChiTiet.DataSource = chiTiet;
+
+            if (!string.IsNullOrEmpty(maChiTietGiuLai) && chiTiet.Count > 0)
+            {
+                var dongCt = dgvChiTiet.Rows.Cast<DataGridViewRow>().FirstOrDefault(
+                    r => ((DTOMonGiao)r.DataBoundItem).MaChiTiet == maChiTietGiuLai);
+                if (dongCt != null)
+                    dgvChiTiet.CurrentCell = dongCt.Cells[colCtTenSanPham.Index];
+            }
+
+            CapNhatTrangThaiNut();
+        }
+
+        private void dgvChiTiet_SelectionChanged(object sender, EventArgs e)
+        {
+            CapNhatTrangThaiNut();
+        }
+
+        private void dgvChiTiet_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colCtTrangThai.Index) return;
+            var mon = dgvChiTiet.Rows[e.RowIndex].DataBoundItem as DTOMonGiao;
+            if (mon == null) return;
+
+            if (mon.TrangThai == BLLGiaoMon.ChoGiao)
+                e.CellStyle.ForeColor = Color.FromArgb(232, 105, 47); // Cam chờ giao
+            else
+                e.CellStyle.ForeColor = Color.FromArgb(46, 125, 50);  // Xanh lá đã giao
+        }
+
+        private void CapNhatTrangThaiNut()
+        {
+            var mon = LayMonDangChon();
+            btnGiaoMon.Enabled = (mon != null && mon.TrangThai == BLLGiaoMon.ChoGiao);
+        }
+
+        private string LayMaDonDangChon()
+        {
+            if (dgvDonGiao.CurrentRow == null) return null;
+            var don = dgvDonGiao.CurrentRow.DataBoundItem as DonGiaoView;
+            return don?.MaDonHang;
+        }
+
+        private DTOMonGiao LayMonDangChon()
+        {
+            if (dgvChiTiet.CurrentRow == null) return null;
+            return dgvChiTiet.CurrentRow.DataBoundItem as DTOMonGiao;
+        }
+
+        private void btnGiaoMon_Click(object sender, EventArgs e)
+        {
+            var mon = LayMonDangChon();
+            if (mon == null)
+            {
+                MessageBox.Show("Vui lòng chọn một dòng để thực hiện thao tác.", "Cảnh báo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (mon.TrangThai != BLLGiaoMon.ChoGiao) return;
 
             tmrLamMoi.Stop();
             string cauHoi = "Đã giao đủ " + mon.SoLuong + " \"" + mon.TenSanPham + "\" cho "
@@ -96,11 +182,22 @@ namespace QLCP.GUI
                 try
                 {
                     bool ok = bus.XacNhanDaGiao(mon.MaChiTiet);
-                    MessageBox.Show(ok ? "Đã xác nhận giao món."
-                                       : "Món này đã được thay đổi ở máy khác.", "Thông báo");
+                    if (ok)
+                    {
+                        lblThongBao.Text = "Đã giao '" + mon.TenSanPham + "' cho " + mon.TenBan + ".";
+                        MessageBox.Show("Đã xác nhận giao món.", "Thông báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        lblThongBao.Text = "Món này đã được thay đổi ở máy khác.";
+                        MessageBox.Show("Món này đã được thay đổi ở máy khác.", "Thông báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
                 }
                 catch (Exception ex)
                 {
+                    lblThongBao.Text = "Không cập nhật được trạng thái giao món.";
                     MessageBox.Show(ex.Message, "Không cập nhật được",
                                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }

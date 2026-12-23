@@ -15,14 +15,12 @@ namespace QLCP.GUI
         private readonly BLLHoaDon bus = new BLLHoaDon();
         private readonly bool duocIn;
 
-        private readonly ReportViewer rpv = new ReportViewer();
-
         // vaiTro: vai trò của người đăng nhập; maHoaDon: truyền vào khi mở từ form thanh toán
         public frmHoaDon(string vaiTro, string maHoaDon = null)
         {
             duocIn = vaiTro == "Thu ngân";
             InitializeComponent();
-            CaiDatGiaoDien(); // phần không kéo thả được
+            CaiDatGiaoDien();
 
             dtpTu.Value = DateTime.Today.AddDays(-30);
             dtpDen.Value = DateTime.Today;
@@ -49,8 +47,7 @@ namespace QLCP.GUI
         private void CaiDatGiaoDien()
         {
             AcceptButton = btnTim;
-            btnIn.Visible = duocIn;
-            btnIn.Enabled = false;
+            btnIn.Visible = false; // Dùng nút In trực tiếp trên thanh công cụ ReportViewer
 
             dgvHoaDon.AutoGenerateColumns = false;
             dgvHoaDon.Columns.Clear();
@@ -61,9 +58,9 @@ namespace QLCP.GUI
             ThemCot("TenNhanVien", "Thu ngân", null);
 
             rpv.Dock = DockStyle.Fill;
-            rpv.ShowPrintButton = false;       // in bằng btnIn để kiểm soát quyền
-            rpv.ShowExportButton = duocIn;
-            splitMain.Panel2.Controls.Add(rpv);
+            rpv.ShowToolBar = true;
+            rpv.ShowPrintButton = duocIn;  // Hiện nút In ngay trên ReportViewer theo quyền
+            rpv.ShowExportButton = duocIn; // Hiện nút Xuất theo quyền
         }
 
         private void ThemCot(string thuocTinh, string tieuDe, string dinhDang)
@@ -177,9 +174,13 @@ namespace QLCP.GUI
 
         private static void BaoLoi(string tieuDe, Exception ex)
         {
-            // Lỗi RDLC thường nằm ở InnerException trong cùng
             MessageBox.Show(ex.GetBaseException().Message, tieuDe,
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void lblTuKhoa_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
