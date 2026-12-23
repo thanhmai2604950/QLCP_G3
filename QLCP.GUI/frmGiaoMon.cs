@@ -164,45 +164,25 @@ namespace QLCP.GUI
         private void btnGiaoMon_Click(object sender, EventArgs e)
         {
             var mon = LayMonDangChon();
-            if (mon == null)
-            {
-                MessageBox.Show("Vui lòng chọn một dòng để thực hiện thao tác.", "Cảnh báo",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (mon.TrangThai != BLLGiaoMon.ChoGiao) return;
+            if (mon == null || mon.TrangThai != BLLGiaoMon.ChoGiao) return;
 
             tmrLamMoi.Stop();
-            string cauHoi = "Đã giao đủ " + mon.SoLuong + " \"" + mon.TenSanPham + "\" cho "
-                          + mon.TenBan + " (đơn " + mon.MaDonHang + ")?";
-            if (MessageBox.Show(cauHoi, "Xác nhận", MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) == DialogResult.Yes)
+            string thongBao = "";
+
+            try
             {
-                try
-                {
-                    bool ok = bus.XacNhanDaGiao(mon.MaChiTiet);
-                    if (ok)
-                    {
-                        lblThongBao.Text = "Đã giao '" + mon.TenSanPham + "' cho " + mon.TenBan + ".";
-                        MessageBox.Show("Đã xác nhận giao món.", "Thông báo",
-                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        lblThongBao.Text = "Món này đã được thay đổi ở máy khác.";
-                        MessageBox.Show("Món này đã được thay đổi ở máy khác.", "Thông báo",
-                                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    lblThongBao.Text = "Không cập nhật được trạng thái giao món.";
-                    MessageBox.Show(ex.Message, "Không cập nhật được",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                if (!bus.XacNhanDaGiao(mon.MaChiTiet))
+                    thongBao = "Món này đã được thay đổi ở máy khác.";
             }
+            catch (Exception ex)
+            {
+                thongBao = "Không cập nhật được trạng thái giao món.";
+                MessageBox.Show(ex.Message, "Không cập nhật được",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
             TaiDanhSach();
+            if (thongBao != "") lblThongBao.Text = thongBao;
         }
     }
 }

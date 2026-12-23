@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using QLCP.DTO;
@@ -15,15 +16,16 @@ namespace QLCP.DAL
         {
             const string sql = @"
 SELECT ct.MaChiTiet, ct.MaDonHang, sp.TenSanPham, ct.SoLuong, ct.YeuCauTuyChinh,
-       ISNULL(ct.TrangThai, N'Chờ pha chế') AS TrangThai
+       ISNULL(ct.TrangThai, N'Chờ pha chế') AS TrangThai,
+       ISNULL(b.TenBan, N'Mang đi') AS TenBan,
+       dh.ThoiDiemTao
 FROM ChiTietDonHang ct
 JOIN DonHang dh ON dh.MaDonHang = ct.MaDonHang
 JOIN SanPham sp ON sp.MaSanPham = ct.MaSanPham
-OUTER APPLY (SELECT MIN(ThoiDiemThanhToan) AS ThoiDiem
-             FROM ThanhToan WHERE MaDonHang = dh.MaDonHang) tt
+LEFT JOIN Ban b ON b.MaBan = dh.MaBan
 WHERE dh.TrangThai = N'Đã thanh toán'
   AND ISNULL(ct.TrangThai, N'Chờ pha chế') IN (N'Chờ pha chế', N'Đang pha chế')
-ORDER BY tt.ThoiDiem, ct.MaDonHang, ct.MaChiTiet";
+ORDER BY CAST(dh.ThoiDiemTao AS time), ct.MaDonHang, ct.MaChiTiet";
 
             var ds = new List<DTOMonPhaChe>();
             using (var conn = new SqlConnection(ChuoiKetNoi))
@@ -38,6 +40,8 @@ ORDER BY tt.ThoiDiem, ct.MaDonHang, ct.MaChiTiet";
                         {
                             MaChiTiet = r["MaChiTiet"].ToString(),
                             MaDonHang = r["MaDonHang"].ToString(),
+                            TenBan = r["TenBan"].ToString(),
+                            ThoiDiemTao = (DateTime)r["ThoiDiemTao"],
                             TenSanPham = r["TenSanPham"].ToString(),
                             SoLuong = (int)r["SoLuong"],
                             YeuCauTuyChinh = r["YeuCauTuyChinh"].ToString(),

@@ -31,6 +31,7 @@ namespace QLCP.GUI
             try
             {
                 dgvHoiVien.DataSource = bll.LayDanhSach(tuKhoa);
+                dgvHoiVien.Columns["DaXoa"].Visible = false;   // ẩn cột Đã xóa
                 dgvHoiVien.Columns["MaHoiVien"].HeaderText = "Mã hội viên";
                 dgvHoiVien.Columns["HoTen"].HeaderText = "Họ tên";
                 dgvHoiVien.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
