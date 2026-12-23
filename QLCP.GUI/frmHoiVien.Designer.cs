@@ -27,6 +27,7 @@
             this.lblTimKiem = new System.Windows.Forms.Label();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
             this.btnTimKiem = new System.Windows.Forms.Button();
+            this.btnNangCao = new System.Windows.Forms.Button();
             this.pnlBang = new System.Windows.Forms.Panel();
             this.dgvHoiVien = new System.Windows.Forms.DataGridView();
             this.pnlDuoi = new System.Windows.Forms.Panel();
@@ -83,6 +84,7 @@
             // pnlTimKiem (Nền nội dung #FFF7F0, cao 60px)
             // 
             this.pnlTimKiem.BackColor = System.Drawing.Color.FromArgb(255, 247, 240);
+            this.pnlTimKiem.Controls.Add(this.btnNangCao);
             this.pnlTimKiem.Controls.Add(this.btnTimKiem);
             this.pnlTimKiem.Controls.Add(this.txtTimKiem);
             this.pnlTimKiem.Controls.Add(this.lblTimKiem);
@@ -135,6 +137,23 @@
             this.btnTimKiem.Text = "Tìm kiếm";
             this.btnTimKiem.UseVisualStyleBackColor = false;
             this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
+
+            // 
+            // btnNangCao (nút thường viền cam)
+            // 
+            this.btnNangCao.BackColor = System.Drawing.Color.White;
+            this.btnNangCao.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNangCao.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(232, 105, 47);
+            this.btnNangCao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNangCao.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnNangCao.ForeColor = System.Drawing.Color.FromArgb(232, 105, 47);
+            this.btnNangCao.Location = new System.Drawing.Point(570, 12);
+            this.btnNangCao.Name = "btnNangCao";
+            this.btnNangCao.Size = new System.Drawing.Size(170, 36);
+            this.btnNangCao.TabIndex = 3;
+            this.btnNangCao.Text = "Tìm kiếm nâng cao";
+            this.btnNangCao.UseVisualStyleBackColor = false;
+            this.btnNangCao.Click += new System.EventHandler(this.btnNangCao_Click);
 
             // 
             // pnlBang (Padding 24px đều hai bên)
@@ -486,6 +505,7 @@
         private System.Windows.Forms.Label lblTimKiem;
         private System.Windows.Forms.TextBox txtTimKiem;
         private System.Windows.Forms.Button btnTimKiem;
+        private System.Windows.Forms.Button btnNangCao;
         private System.Windows.Forms.Panel pnlBang;
         private System.Windows.Forms.DataGridView dgvHoiVien;
         private System.Windows.Forms.Panel pnlDuoi;

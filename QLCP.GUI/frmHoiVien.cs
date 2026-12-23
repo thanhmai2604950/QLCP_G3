@@ -15,6 +15,7 @@ namespace QLCP.GUI
     public partial class frmHoiVien : Form
     {
         private BLLHoiVien bll = new BLLHoiVien();
+        private BoLoc boLoc = new BoLoc();
 
         public frmHoiVien()
         {
@@ -23,17 +24,18 @@ namespace QLCP.GUI
 
         private void frmHoiVien_Load(object sender, EventArgs e)
         {
-            TaiDanhSach("");
+            // Chỉ Quản lý (và Admin) được xóa hội viên
             var tk = PhienDangNhap.TaiKhoanHienTai;
             btnXoa.Visible = tk == null || tk.VaiTro == "Quản lý" || tk.VaiTro == "Admin";
+            TaiDanhSach("");
         }
 
         private void TaiDanhSach(string tuKhoa)
         {
             try
             {
-                dgvHoiVien.DataSource = bll.LayDanhSach(tuKhoa);
-                dgvHoiVien.Columns["DaXoa"].Visible = false;   // ẩn cột Đã xóa
+                dgvHoiVien.DataSource = boLoc.Ap(bll.LayDanhSach(tuKhoa));
+                dgvHoiVien.Columns["DaXoa"].Visible = false;
                 dgvHoiVien.Columns["MaHoiVien"].HeaderText = "Mã hội viên";
                 dgvHoiVien.Columns["HoTen"].HeaderText = "Họ tên";
                 dgvHoiVien.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
@@ -89,9 +91,16 @@ namespace QLCP.GUI
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        private void btnNangCao_Click(object sender, EventArgs e)
+        {
+            if (boLoc.Mo<DTOHoiVien>(this, dgvHoiVien))
+                TaiDanhSach(txtTimKiem.Text);
+        }
+
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             txtTimKiem.Clear();
+            boLoc = new BoLoc();   // bỏ bộ lọc nâng cao
             LamMoiForm();
             TaiDanhSach("");
         }
