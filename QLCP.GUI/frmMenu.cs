@@ -384,19 +384,12 @@ namespace QLCP.GUI
 
         private void MoManHinhMacDinh()
         {
-            DTOTaiKhoan tk = PhienDangNhap.TaiKhoanHienTai;
-            string vaiTro = tk != null ? tk.VaiTro : "";
+            // Mở màn hình của nút đầu tiên mà vai trò này được thấy trên menu
+            Button nutDau = Array.Find(tatCaNutMenu, b => b.Visible);
+            if (nutDau == null) return;
 
-            if (LaVaiTro(vaiTro, "Thu ngân"))
-                btnSoDoBan.PerformClick();
-            else if (LaVaiTro(vaiTro, "Pha chế"))
-                btnPhaChe.PerformClick();
-            else if (LaVaiTro(vaiTro, "Phục vụ"))
-                btnGiaoMon.PerformClick();
-            else if (LaVaiTro(vaiTro, "Nhân Viên Kho"))
-                btnTonKho.PerformClick();
-            else
-                btnSoDoBan.PerformClick();
+            // Đợi form chính hiện xong rồi mới mở màn hình con
+            BeginInvoke((Action)(() => nutDau.PerformClick()));
         }
 
         private void GanIconChoMenu()

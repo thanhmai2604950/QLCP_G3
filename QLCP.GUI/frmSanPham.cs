@@ -744,7 +744,7 @@ namespace QLCP.GUI
             dgvSanPham.Top = topMoi;
             dgvSanPham.Height = Math.Max(120, dayBang - topMoi);
 
-            btnThuGon.Text = dangMoBoLoc ? "Thu gọn" : "Mở rộng";
+            btnThuGon.Text = dangMoBoLoc ? "Thu gọn" : "Tìm kiếm nâng cao";
             btnThuGon.Invalidate();
         }
 
